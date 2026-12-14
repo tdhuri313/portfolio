@@ -1,20 +1,22 @@
-.header {
+/* hero is fig. 01; every <Figure> after it counts up from here */
+.page {
+  counter-reset: fig;
+}
+
+.layout {
   display: grid;
-  gap: var(--space-4);
-  padding-top: var(--space-6);
+  margin-top: var(--space-7);
 }
 
-.back {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-height: var(--tap-min);
-  width: fit-content;
-  font-size: var(--text-small);
-  font-weight: 600;
+.body {
+  min-width: 0;
+  max-width: 58rem;
 }
 
-.meta,
+.titleBlock {
+  padding-block: var(--space-5) var(--space-7);
+}
+
 .eyebrow {
   font-family: var(--font-mono);
   font-size: var(--text-mono);
@@ -22,59 +24,15 @@
   color: var(--color-label);
 }
 
-.tags {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-4);
-}
-
-.live {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--tap-min);
-  font-size: var(--text-small);
-  font-weight: 600;
-}
-
-/* hero sits on a vellum sheet; image placeholder for now */
-.hero {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 16 / 9;
-  margin-block: var(--space-4);
-  padding: var(--space-5);
-  border: 1px solid var(--color-rule);
-  border-radius: var(--radius-sheet);
-  background-color: color-mix(in srgb, var(--cream) 75%, transparent);
-  background-image: var(--grain);
-  box-shadow: var(--shadow-sheet);
-  font-family: var(--font-mono);
-  font-size: var(--text-mono);
-  color: var(--color-label);
-  text-align: center;
-}
-
 .title {
-  max-width: 22ch;
+  max-width: 20ch;
+  margin-top: var(--space-3);
   font-size: var(--text-h1);
 }
 
-.layout {
-  display: grid;
-  gap: var(--space-6);
-}
-
-.sidebar {
-  display: none;
-}
-
-.body {
-  min-width: 0;
-}
-
 .next {
-  margin-top: var(--space-9);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--color-rule-soft);
 }
 
 .nextCard {
@@ -89,6 +47,15 @@
   box-shadow: var(--shadow-sheet);
   color: var(--color-text);
   text-decoration: none;
+  transition:
+    transform var(--duration-base) var(--ease-paper),
+    box-shadow var(--duration-base) ease;
+}
+
+.nextCard:hover,
+.nextCard:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--ink) 14%, transparent);
 }
 
 .nextTitle {
@@ -102,10 +69,7 @@
 
 @media (min-width: 1024px) {
   .layout {
-    grid-template-columns: 12rem minmax(0, 1fr);
-  }
-
-  .sidebar {
-    display: block;
+    grid-template-columns: 11rem minmax(0, 1fr);
+    gap: clamp(var(--space-6), 4vw, var(--space-8));
   }
 }

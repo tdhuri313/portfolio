@@ -9,7 +9,7 @@ const components: MDXComponents = {
   h3: (props) => <h3 className={styles.h3} {...props} />,
   p: (props) => <p className={styles.p} {...props} />,
   ul: (props) => <ul className={styles.list} {...props} />,
-  ol: (props) => <ol className={styles.list} {...props} />,
+  ol: (props) => <ol className={styles.ol} {...props} />,
   blockquote: (props) => <blockquote className={styles.quote} {...props} />,
   pre: (props) => <pre className={styles.pre} {...props} />,
   code: (props) => <code className={styles.code} {...props} />,

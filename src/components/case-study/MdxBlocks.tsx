@@ -1,21 +1,37 @@
+import Image from "next/image";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import styles from "./prose.module.css";
 
 /*
  * Building blocks available inside case-study MDX.
- * Plain for now; sidebar tracking, vellum and annotations get layered on later.
+ * Body stays clean and readable; vellum, rules and mono labels carry the personality.
  */
 
-export function Section({ id, label, children }: { id: string; label: string; children: React.ReactNode }) {
+type SectionProps = {
+  id: string;
+  /** injected by the case-study page from frontmatter, never written in MDX */
+  sections?: CaseStudySection[];
+  children: React.ReactNode;
+};
+
+export function Section({ id, sections = [], children }: SectionProps) {
+  const index = sections.findIndex((s) => s.id === id);
+  // Pages are prerendered, so a typo between MDX and frontmatter fails the build instead of shipping.
+  if (index === -1) throw new Error(`<Section id="${id}"> is missing from the frontmatter sections list`);
+  const number = String(index + 1).padStart(2, "0");
+
   return (
-    <section id={id} className={styles.section} aria-label={label}>
-      <SectionLabel>{label}</SectionLabel>
+    // tabIndex lets the section nav move focus here so screen readers land on the section
+    <section id={id} className={styles.section} tabIndex={-1}>
+      <SectionLabel>
+        {number} / {sections[index].name}
+      </SectionLabel>
       {children}
     </section>
   );
 }
 
-/** Big standalone metric. */
+/** Big standalone metric, measured off with a cherry hairline. */
 export function Callout({ value, children }: { value: string; children: React.ReactNode }) {
   return (
     <div className={styles.callout}>
@@ -29,22 +45,58 @@ export function Callout({ value, children }: { value: string; children: React.Re
 export function Reframe({ insteadOf, asked }: { insteadOf: string; asked: string }) {
   return (
     <dl className={styles.reframe}>
-      <dt>instead of:</dt>
-      <dd>{insteadOf}</dd>
-      <dt>I asked:</dt>
-      <dd>{asked}</dd>
+      <div className={styles.reframeItem}>
+        <dt>Instead of:</dt>
+        <dd>{insteadOf}</dd>
+      </div>
+      <div className={styles.reframeItem}>
+        <dt>I asked:</dt>
+        <dd>{asked}</dd>
+      </div>
     </dl>
   );
 }
 
-/** 16:9 figure. Shows a labelled placeholder until real images exist. */
-export function Figure({ alt, caption }: { alt: string; caption?: string }) {
+type FigureProps = {
+  alt: string;
+  /** image path under /public; shows a labelled placeholder sheet until real images exist */
+  src?: string;
+  caption?: string;
+  /** the hero loads eagerly; every other figure is lazy */
+  preload?: boolean;
+};
+
+/** 16:9 figure on a vellum sheet. Numbered "fig. 0N" by a CSS counter on the page. */
+export function Figure({ alt, src, caption, preload = false }: FigureProps) {
   return (
     <figure className={styles.figure}>
-      <div className={styles.figurePlaceholder} role="img" aria-label={alt}>
-        [{alt}]
+      <div className={styles.sheet}>
+        {src ? (
+          <Image
+            src={src}
+            alt={alt}
+            fill
+            preload={preload}
+            sizes="(min-width: 1024px) 60rem, 100vw"
+            className={styles.image}
+          />
+        ) : (
+          <div className={styles.placeholder} role="img" aria-label={alt}>
+            <span className={styles.cropFrame} />
+            <span className={styles.placeholderLabel}>
+              <span className={styles.figNum} />
+              image placeholder
+            </span>
+            <span className={styles.placeholderTitle}>{alt}</span>
+          </div>
+        )}
       </div>
-      {caption && <figcaption className={styles.caption}>{caption}</figcaption>}
+      {caption && (
+        <figcaption className={styles.caption}>
+          <span className={styles.figNum} />
+          {caption}
+        </figcaption>
+      )}
     </figure>
   );
 }

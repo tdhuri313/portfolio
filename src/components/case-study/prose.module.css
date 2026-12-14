@@ -1,20 +1,35 @@
-/* Case-study body: clean, readable DM Sans. Personality comes from layers added later. */
+/* Case-study body: clean, readable DM Sans. Personality comes from vellum, rules and mono labels. */
+
+/* ---- section pattern: mono label → Fraunces claim → body ---- */
 .section {
-  padding-top: var(--space-8);
-  scroll-margin-top: var(--space-5);
+  padding-block: var(--space-7) var(--space-8);
+  border-top: 1px solid var(--color-rule-soft);
+  /* clears the sticky "on this page" bar on mobile when jumped to */
+  scroll-margin-top: calc(var(--tap-min) + var(--space-5));
+}
+
+/* focus is moved here programmatically by the section nav; the nav itself shows the state */
+.section:focus {
+  outline: none;
 }
 
 .h2 {
+  max-width: 22ch;
   margin-top: var(--space-2);
   margin-bottom: var(--space-5);
   font-size: var(--text-h2);
-  max-width: 24ch;
 }
 
 .h3 {
+  max-width: var(--prose-max);
   margin-top: var(--space-6);
-  margin-bottom: var(--space-3);
-  font-size: var(--text-h3);
+  margin-bottom: var(--space-2);
+  font-family: var(--font-body);
+  font-variation-settings: normal;
+  font-size: var(--text-body);
+  font-weight: 700;
+  line-height: var(--leading-body);
+  color: var(--color-text);
 }
 
 .p {
@@ -22,6 +37,17 @@
   margin-bottom: var(--space-4);
 }
 
+.p em {
+  font-style: italic;
+  color: var(--black-cherry);
+}
+
+.p strong,
+.list strong {
+  font-weight: 700;
+}
+
+/* ---- bullets (impact, nested decision details) ---- */
 .list {
   max-width: var(--prose-max);
   margin-bottom: var(--space-4);
@@ -32,6 +58,60 @@
   margin-top: var(--space-2);
 }
 
+.list li::marker {
+  color: var(--cherry);
+}
+
+/* ---- numbered decisions: markdown 1./2./3. become mono "01" tabs ---- */
+.ol {
+  max-width: var(--prose-max);
+  margin-block: var(--space-6);
+  padding: 0;
+  list-style: none;
+  counter-reset: decision;
+}
+
+.ol > li {
+  position: relative;
+  padding-left: 3.25rem;
+  counter-increment: decision;
+}
+
+.ol > li + li {
+  margin-top: var(--space-6);
+}
+
+.ol > li::before {
+  content: counter(decision, decimal-leading-zero);
+  position: absolute;
+  top: 0.1em;
+  left: 0;
+  padding: 0.1rem 0.45rem;
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-sheet);
+  background: color-mix(in srgb, var(--latte) 70%, transparent);
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  letter-spacing: var(--tracking-mono);
+  line-height: 1.4;
+  color: var(--black-cherry);
+}
+
+/* bold lead-in reads as the decision's title */
+.ol > li > strong:first-child,
+.ol > li > p:first-child > strong:first-child {
+  color: var(--black-cherry);
+}
+
+.ol .list {
+  margin-top: var(--space-2);
+  margin-bottom: 0;
+}
+
+.ol .list li + li {
+  margin-top: var(--space-1);
+}
+
 .quote {
   max-width: var(--prose-max);
   margin-block: var(--space-5);
@@ -40,13 +120,20 @@
   font-style: italic;
 }
 
+/* ---- code: a strip of blueprint paper ---- */
 .pre {
   max-width: var(--prose-max);
   margin-block: var(--space-5);
-  padding: var(--space-4);
+  padding: var(--space-3) var(--space-4);
   overflow-x: auto;
-  border: 1px solid var(--color-rule);
-  background: color-mix(in srgb, var(--latte) 40%, transparent);
+  border-left: 2px solid var(--cherry);
+  background-color: color-mix(in srgb, var(--cream) 88%, transparent);
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--cherry) 10%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--cherry) 10%, transparent) 1px, transparent 1px);
+  background-size: 20px 20px;
+  box-shadow: var(--shadow-sheet);
+  color: var(--black-cherry);
   font-size: var(--text-mono);
 }
 
@@ -55,62 +142,156 @@
   font-size: 0.92em;
 }
 
+/* ---- metric callout ---- */
 .callout {
+  width: fit-content;
+  max-width: 100%;
   margin-block: var(--space-6);
+  padding-left: var(--space-5);
+  border-left: 1px solid var(--cherry);
 }
 
 .calloutValue {
   font-family: var(--font-display);
   font-weight: var(--display-weight);
   font-variation-settings: var(--display-variation);
-  font-size: var(--text-hero);
-  line-height: 1;
+  font-size: clamp(4rem, 10vw, 8rem);
+  line-height: 0.9;
   color: var(--black-cherry);
 }
 
 .calloutText {
-  max-width: 40ch;
-  margin-top: var(--space-2);
-}
-
-.reframe {
-  display: grid;
-  grid-template-columns: max-content 1fr;
-  gap: var(--space-2) var(--space-4);
-  max-width: var(--prose-max);
-  margin-block: var(--space-5);
-  padding: var(--space-5);
-  border: 1px solid var(--color-rule);
-  background: color-mix(in srgb, var(--dusty-rose) 30%, transparent);
-}
-
-.reframe dt {
+  max-width: 42ch;
+  margin-top: var(--space-3);
   font-family: var(--font-mono);
   font-size: var(--text-mono);
   letter-spacing: var(--tracking-mono);
   color: var(--color-label);
 }
 
-.figure {
+/* ---- "Instead of: / I asked:" ---- */
+.reframe {
+  display: grid;
+  gap: var(--space-4);
+  max-width: var(--prose-max);
   margin-block: var(--space-6);
+  padding: var(--space-5);
+  border: 1px solid var(--color-rule);
+  border-left: 2px solid var(--cherry);
+  border-radius: var(--radius-sheet);
+  background-color: color-mix(in srgb, var(--cream) 77%, transparent);
+  background-image: var(--grain);
+  box-shadow: var(--shadow-sheet);
 }
 
-.figurePlaceholder {
-  display: grid;
-  place-items: center;
+.reframeItem dt {
+  font-weight: 700;
+  color: var(--black-cherry);
+}
+
+.reframeItem dd {
+  margin: var(--space-1) 0 0;
+}
+
+/* ---- 16:9 figures on vellum; numbered by the page's "fig" counter ---- */
+.figure {
+  margin-block: var(--space-7) 0;
+  counter-increment: fig;
+}
+
+.sheet {
+  position: relative;
   aspect-ratio: 16 / 9;
-  border: 1px dashed var(--color-rule);
+  overflow: hidden;
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-sheet);
+  background-color: color-mix(in srgb, var(--cream) 77%, transparent);
   background-image: var(--grain);
+  box-shadow: var(--shadow-sheet);
+}
+
+.image {
+  object-fit: cover;
+}
+
+.placeholder {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  text-align: center;
+  /* faint drafting grid */
+  --grid-line: color-mix(in srgb, var(--black-cherry) 8%, transparent);
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* dashed crop frame with "+" registration marks at two corners */
+.cropFrame {
+  position: absolute;
+  inset: 7% 5%;
+  border: 1px dashed var(--color-rule);
+}
+
+.cropFrame::before,
+.cropFrame::after {
+  content: "+";
+  position: absolute;
+  font-family: var(--font-mono);
+  line-height: 1;
+  color: var(--cherry);
+}
+
+.cropFrame::before {
+  top: -0.55em;
+  left: -0.3em;
+}
+
+.cropFrame::after {
+  right: -0.3em;
+  bottom: -0.55em;
+}
+
+.placeholderLabel,
+.placeholderTitle {
+  position: relative; /* above the crop frame */
+}
+
+.placeholderLabel {
   font-family: var(--font-mono);
   font-size: var(--text-mono);
+  letter-spacing: var(--tracking-mono);
   color: var(--color-label);
-  text-align: center;
-  padding: var(--space-4);
+}
+
+.placeholderTitle {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-variation-settings: var(--display-variation);
+  font-size: var(--text-h3);
+  line-height: var(--leading-tight);
+  color: var(--color-heading);
+}
+
+.figNum::before {
+  content: "fig. " counter(fig, decimal-leading-zero) " / ";
 }
 
 .caption {
-  margin-top: var(--space-2);
+  margin-top: var(--space-3);
   font-family: var(--font-mono);
   font-size: var(--text-mono);
+  letter-spacing: var(--tracking-mono);
   color: var(--color-label);
+}
+
+@media (min-width: 720px) {
+  .reframe {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-6);
+  }
 }
