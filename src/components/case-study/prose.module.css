@@ -1,0 +1,116 @@
+/* Case-study body: clean, readable DM Sans. Personality comes from layers added later. */
+.section {
+  padding-top: var(--space-8);
+  scroll-margin-top: var(--space-5);
+}
+
+.h2 {
+  margin-top: var(--space-2);
+  margin-bottom: var(--space-5);
+  font-size: var(--text-h2);
+  max-width: 24ch;
+}
+
+.h3 {
+  margin-top: var(--space-6);
+  margin-bottom: var(--space-3);
+  font-size: var(--text-h3);
+}
+
+.p {
+  max-width: var(--prose-max);
+  margin-bottom: var(--space-4);
+}
+
+.list {
+  max-width: var(--prose-max);
+  margin-bottom: var(--space-4);
+  padding-left: 1.25em;
+}
+
+.list li + li {
+  margin-top: var(--space-2);
+}
+
+.quote {
+  max-width: var(--prose-max);
+  margin-block: var(--space-5);
+  padding-left: var(--space-4);
+  border-left: 2px solid var(--dusty-rose);
+  font-style: italic;
+}
+
+.pre {
+  max-width: var(--prose-max);
+  margin-block: var(--space-5);
+  padding: var(--space-4);
+  overflow-x: auto;
+  border: 1px solid var(--color-rule);
+  background: color-mix(in srgb, var(--latte) 40%, transparent);
+  font-size: var(--text-mono);
+}
+
+.code {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+}
+
+.callout {
+  margin-block: var(--space-6);
+}
+
+.calloutValue {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-variation-settings: var(--display-variation);
+  font-size: var(--text-hero);
+  line-height: 1;
+  color: var(--black-cherry);
+}
+
+.calloutText {
+  max-width: 40ch;
+  margin-top: var(--space-2);
+}
+
+.reframe {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--space-2) var(--space-4);
+  max-width: var(--prose-max);
+  margin-block: var(--space-5);
+  padding: var(--space-5);
+  border: 1px solid var(--color-rule);
+  background: color-mix(in srgb, var(--dusty-rose) 30%, transparent);
+}
+
+.reframe dt {
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  letter-spacing: var(--tracking-mono);
+  color: var(--color-label);
+}
+
+.figure {
+  margin-block: var(--space-6);
+}
+
+.figurePlaceholder {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  border: 1px dashed var(--color-rule);
+  background-image: var(--grain);
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  color: var(--color-label);
+  text-align: center;
+  padding: var(--space-4);
+}
+
+.caption {
+  margin-top: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  color: var(--color-label);
+}

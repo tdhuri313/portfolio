@@ -1,0 +1,42 @@
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  width: fit-content;
+  padding: 0.25rem 0.65rem;
+  border: 1px solid;
+  border-radius: var(--radius-chip);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.shipped {
+  border-color: var(--black-cherry);
+  background: var(--black-cherry);
+  color: var(--cream);
+}
+
+.soft {
+  border-color: var(--color-rule);
+  background: color-mix(in srgb, var(--latte) 70%, transparent);
+  color: var(--black-cherry);
+}
+
+.outline {
+  border-color: color-mix(in srgb, var(--black-cherry) 45%, transparent);
+  color: var(--black-cherry);
+}
+
+.outline .dot {
+  background: transparent;
+}

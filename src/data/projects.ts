@@ -1,0 +1,149 @@
+/*
+ * All project data lives here. Adding, removing or reordering a project should
+ * only mean editing this file (plus its MDX in content/work/ if it has a case study).
+ */
+
+export type ProjectStatus =
+  | "shipped"
+  | "prototype"
+  | "internship"
+  | "a/b tested"
+  | "live"
+  | "plugin"
+  | "game";
+
+export type Project = {
+  slug: string;
+  title: string;
+  summary: string;
+  role: string;
+  year: string;
+  status: ProjectStatus;
+  /** short dusty-rose product-layer note */
+  productNote: string;
+  /** short engineering-layer stack tag */
+  engTag: string;
+  links: { live?: string; repo?: string };
+  order: number;
+  tier: "featured" | "also-built";
+  hasCaseStudy: boolean;
+};
+
+export const projects: Project[] = [
+  {
+    slug: "misread-score",
+    title: "Misread Score",
+    summary: "A tool that flags misleading AI-generated charts before they're published.",
+    role: "research, design and build",
+    year: "[year]",
+    status: "shipped",
+    productNote: "weights from study effect sizes.",
+    engTag: "web app · scoring engine",
+    links: { live: "https://misread-score.vercel.app/" },
+    order: 1,
+    tier: "featured",
+    hasCaseStudy: true,
+  },
+  {
+    slug: "bricklayer-ai",
+    title: "Bricklayer AI",
+    summary: "Redesigned onboarding for an AI security platform: 11 steps → 4.",
+    role: "product design",
+    year: "2026",
+    status: "prototype",
+    productNote: "[your note]",
+    engTag: "react · vercel prototype",
+    links: {},
+    order: 2,
+    tier: "featured",
+    hasCaseStudy: true,
+  },
+  {
+    slug: "visa",
+    title: "Visa",
+    summary: "An AI-assisted workflow that turns design-system components into audited code.",
+    role: "design ops intern",
+    year: "2026",
+    status: "internship",
+    productNote: "documented everything in 1.5 weeks.",
+    engTag: "figma · mcp · multi-agent",
+    links: {},
+    order: 3,
+    tier: "featured",
+    hasCaseStudy: true,
+  },
+  {
+    slug: "options-for-all",
+    title: "Options For All",
+    summary: "An accessible redesign for a nonprofit, tested with real users.",
+    role: "ux design",
+    year: "2025",
+    status: "a/b tested",
+    productNote: "+35% engagement, +20% satisfaction.",
+    engTag: "wordpress",
+    links: {},
+    order: 4,
+    tier: "featured",
+    hasCaseStudy: true,
+  },
+  {
+    slug: "tab",
+    title: "Tab",
+    summary: "A Stripe invoicing tool.",
+    role: "[role]",
+    year: "[year]",
+    status: "live",
+    productNote: "[product note]",
+    engTag: "stripe",
+    links: { live: "https://tab-ejp7.vercel.app" },
+    order: 1,
+    tier: "also-built",
+    hasCaseStudy: false,
+  },
+  {
+    slug: "tidy-tokens",
+    title: "Tidy Tokens",
+    summary: "A Figma plugin for keeping design tokens organized.",
+    role: "[role]",
+    year: "[year]",
+    status: "plugin",
+    productNote: "[product note]",
+    engTag: "figma plugin api",
+    links: {},
+    order: 2,
+    tier: "also-built",
+    hasCaseStudy: false,
+  },
+  {
+    slug: "light-up-the-city",
+    title: "Light Up the City",
+    summary: "A game made for the Game Boy Advance.",
+    role: "[role]",
+    year: "[year]",
+    status: "game",
+    productNote: "[product note]",
+    engTag: "game boy advance",
+    links: {},
+    order: 3,
+    tier: "also-built",
+    hasCaseStudy: false,
+  },
+];
+
+const byOrder = (a: Project, b: Project) => a.order - b.order;
+
+export const getFeatured = () => projects.filter((p) => p.tier === "featured").sort(byOrder);
+
+export const getAlsoBuilt = () => projects.filter((p) => p.tier === "also-built").sort(byOrder);
+
+export const getProject = (slug: string) => projects.find((p) => p.slug === slug);
+
+export const caseStudySlugs = () =>
+  projects.filter((p) => p.hasCaseStudy).sort(byOrder).map((p) => p.slug);
+
+/** Next case study in display order, wrapping back to the first. */
+export function getNextProject(slug: string) {
+  const studies = projects.filter((p) => p.hasCaseStudy).sort(byOrder);
+  const index = studies.findIndex((p) => p.slug === slug);
+  return index === -1 ? undefined : studies[(index + 1) % studies.length];
+}

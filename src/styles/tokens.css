@@ -1,0 +1,80 @@
+/*
+ * Design tokens: the single source of truth for color, type, space and surfaces.
+ * Components read these vars; nothing else hard-codes a hex value.
+ */
+:root {
+  /* palette (only these six) */
+  --cream: #f2ebe3;
+  --ink: #1a1414;
+  --black-cherry: #6e0f1f;
+  --cherry: #c41e3a;
+  --latte: #d9c7b8;
+  --dusty-rose: #dab7bf;
+
+  /* semantic aliases */
+  --color-bg: var(--cream);
+  --color-text: var(--ink);
+  --color-heading: var(--black-cherry);
+  --color-label: var(--black-cherry); /* mono labels: black cherry passes AA on cream, cherry is accent-only */
+  --color-link: var(--black-cherry);
+  --color-accent: var(--cherry);
+  --color-surface: var(--latte);
+  --color-highlight: var(--dusty-rose);
+  --color-rule: color-mix(in srgb, var(--black-cherry) 32%, transparent);
+  --color-rule-soft: color-mix(in srgb, var(--black-cherry) 16%, transparent);
+
+  /* type families (vars come from next/font in src/app/fonts.ts) */
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-body: var(--font-dm-sans), system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+  --font-hand: var(--font-caveat), cursive;
+
+  /* Fraunces "SOFT" axis gives the rounded, friendly heading style */
+  --display-variation: "SOFT" 100;
+  --display-weight: 600;
+
+  /* fluid type scale */
+  --text-hero: clamp(3.4rem, 9vw, 8.5rem);
+  --text-h1: clamp(2.5rem, 5.6vw, 5rem);
+  --text-h2: clamp(1.9rem, 3.6vw, 3rem);
+  --text-h3: clamp(1.35rem, 2vw, 1.75rem);
+  --text-lead: clamp(1.15rem, 2vw, 1.6rem);
+  --text-body: 1.0625rem;
+  --text-small: 0.9375rem;
+  --text-mono: 0.875rem;
+  --text-hand: 1.5rem;
+  --tracking-mono: 0.02em;
+  --leading-tight: 1.04;
+  --leading-body: 1.6;
+
+  /* space */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: 7rem;
+
+  /* layout */
+  --page-max: 1450px;
+  --gutter: clamp(1.25rem, 5vw, 5.5rem);
+  --prose-max: 68ch;
+  --tap-min: 44px;
+
+  /* surfaces */
+  --radius-sheet: 2px;
+  --radius-chip: 999px;
+  --shadow-sheet: 0 5px 17px color-mix(in srgb, var(--ink) 11%, transparent);
+  --vellum-opacity: 0.75;
+
+  /* very faint paper grain: fractal noise tinted with ink at ~12% alpha */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .102 0 0 0 0 .078 0 0 0 0 .078 0 0 0 .12 -.028'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+  /* motion: CSS-side durations; spring configs will live in TS with Framer Motion */
+  --duration-fast: 160ms;
+  --duration-base: 280ms;
+  --ease-paper: cubic-bezier(0.16, 0.82, 0.28, 1.04);
+}

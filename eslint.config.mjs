@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Figma Make export: visual reference only, never linted or built.
+    "reference/**",
   ]),
 ]);
 

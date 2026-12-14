@@ -1,20 +1,20 @@
+import createMDX from "@next/mdx";
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   experimental: {
     agentFeedback: true,
   },
   cacheComponents: true,
   partialPrefetching: true,
-  turbopack: {
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
-  },
 };
 
-export default nextConfig;
+// Plugins are referenced by name (not imported) because Turbopack needs serializable options.
+// remark-mdx-frontmatter turns YAML frontmatter into a named `frontmatter` export.
+const withMDX = createMDX({
+  options: {
+    remarkPlugins: ["remark-frontmatter", ["remark-mdx-frontmatter", { name: "frontmatter" }]],
+  },
+});
+
+export default withMDX(nextConfig);
