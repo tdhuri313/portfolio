@@ -1,59 +1,97 @@
-# Tanvi Dhuri — Portfolio
+# Tanvi Dhuri — Portfolio ("built in layers")
 
 ## What this is
-My personal portfolio site. I'm a Georgia Tech Computational Media (CS + Design) senior, graduating May 2027, applying to product design, product management, and front-end/design engineering roles. The site has to prove all three: strong design, strong product thinking, and real engineering.
+My personal portfolio site. I'm a Georgia Tech Computational Media (CS + Design) senior, graduating May 2027, applying to product design, product management, and front-end/design engineering roles. The site has to prove all three: strong design, strong product thinking, and real engineering. It should feel like an experience, not a template.
 
 ## How we work together
 - You build; I review. Write the code for each feature yourself.
 - For big features, give me a short plan first (files + approach) and wait for my OK. Small fixes, just do them.
-- After each feature, give me a brief summary: what you built, which files changed, and any non-obvious decisions — so I can review the diff and defend the code in an interview.
+- After each feature, give me a brief summary: what you built, which files changed, and any non-obvious decisions, so I can review the diff and defend the code in an interview.
 - One feature at a time. Don't touch unrelated files.
 - Add short comments only where a decision isn't obvious.
 
-## Concept: "Now Boarding" (travel theme)
-- **Landing (v1):** split-flap board animates in ("NOW BOARDING · TANVI DHURI · DESIGN / PRODUCT / ENGINEERING"). Visitor picks a ticket class = lens: Design / Product / Engineering. Always show a "Skip to work" link.
-- **Home (v1):** departures board. Each project is a row: Flight code, Destination (project), Status (LANDED / IN FLIGHT / BOARDING), Gate (Research / Product / Systems / Engineering). Hovering a row opens an airplane-window preview of the project.
-- **Nav (v1):** subway-map sidebar with 3 colored lines (Design, Product, Engineering); projects are stations.
-- **Case studies (v1):** itinerary structure:
-  1. Boarding pass: one-line summary ("I built X to help Y do Z") + role, team, timeline
-  2. Departure: the problem and what it costs people
-  3. In-flight demo: one real task, start to finish
-  4. Flight path: how it works + why this approach
-  5. Inspection: how it was tested + results
-  6. Turbulence: a failure + what changed
-  7. Next destination: what's next and what I'd leave out
-  A small plane moves along a flight path as the scroll progress bar.
-- **Ticket-class lens (v1):** the selected class reorders/expands case study sections (Product → problem, metrics, tradeoffs first; Design → flows/visuals first; Engineering → architecture, stack, repo first). Stored in a URL param + localStorage (wrapped in try/catch).
-- **About:** passport ID page. **Contact:** postcard form ("Next stop: NYC, 2027"). **404:** "You missed your flight."
+## Reference prototype
+`reference/make-prototype/` holds an exported Figma Make prototype of the design (style tile, motion lab, home, Misread Score case study). Use it as a visual and motion reference: layout, copy, timings, spring settings, SVG stroke animations. Do NOT import from it or copy it wholesale. Rebuild everything cleanly in this project's structure, with this project's tokens. Never modify that folder.
 
-### Later (not v1 — don't build unless I ask)
-- Cabin Settings panel: live design-system controls (mode, accent color, type, density, corners, motion, sound) + "View tokens" JSON. Build the token system so this is easy to add later.
-- Passport stamps: each finished case study stamps the visitor's passport; all stamps unlock the Souvenir Shop (Playground).
+## Brand: "built in layers"
+My work is built in layers: design, product, engineering. Shown as physical, translucent tracing-paper (vellum) sheets on a designer's drafting table. Warm, editorial, tactile, playful but confident. Feels like a designer's journal ("vol. 01", "fig. 01", "field notes"). Avoid any Figma-like UI chrome. Copy is mostly lowercase, casual, specific.
 
-## Visual direction: modern + vintage mix
-- Modern base: clean grid, crisp sans-serif for UI and body, airport-wayfinding clarity, split-flap motion, high contrast.
-- Vintage touches: boarding passes, ink stamps, ticket stubs, postcard textures, a serif or mono accent for headings/labels.
-- Rule: vintage is decoration on top of a modern, readable layout — never at the cost of legibility.
+### Palette (only these)
+- `--cream` #F2EBE3: page/paper background, with a very subtle paper grain
+- `--ink` #1A1414: body text
+- `--black-cherry` #6E0F1F: headings, wordmark, primary buttons, "shipped" tags
+- `--cherry` #C41E3A: small accents only: hand-drawn circles/arrows, links, engineering measurement lines
+- `--latte` #D9C7B8: card surfaces, chips, borders, paper tabs
+- `--dusty-rose` #DAB7BF: product-layer annotations, highlights, active states
+Cherry is used sparingly. Error states must not rely on cherry alone (add an icon/text).
+
+### Typography
+- Headings: Fraunces: soft, rounded optical style, ~600 weight, normal letter-spacing (NOT condensed or tightly tracked)
+- Body: DM Sans
+- Labels, measurements, tags: IBM Plex Mono at a readable size with light letter-spacing
+- Annotations only: a handwritten font
+- Load fonts with `next/font`.
+
+### Wordmark
+"tanvi" in black cherry Fraunces with a hand-drawn cherry ellipse around it (SVG), small handwritten "a maker's mark" beneath when space allows.
+
+## Signature interactions
+1. **Drafting intro** (homepage, first visit per session only): blank cream paper → cherry pen stroke draws the ellipse around "tanvi" (SVG stroke animation) → "built in layers." / headline inks in → three large vellum sheets (~70% of stage width) slide in behind the text, offset slightly, each with legible content (design: faint project image; product: 2 dusty-rose handwritten notes; engineering: cherry measurement lines + mono token label) → two handwritten notes write themselves ("welcome in →", "scroll to see the work ↓"). Under 3 seconds total. Always-visible "skip intro" link. Store "seen" in sessionStorage (wrapped in try/catch).
+2. **Exploded project cards:** each project card is a stack of three translucent vellum sheets (70–80% opacity, slight backdrop blur, paper grain, soft edge shadow). Resting: perfectly stacked as one clean card, faint hint of layers through the translucency. Hover/focus: in 3D perspective (card tilted back ~20–25°), sheets lift straight up along Z and spread vertically with even gaps (design bottom, product middle, engineering top), each readable, with labels + leader lines ("01 / design", "02 / product", "03 / engineering"). Settle back with a soft spring bounce. Keyboard-accessible (focus triggers it).
+3. **Pencil guide:** a custom pencil cursor on pointer devices (default cursor on touch). As sections scroll into view, short handwritten margin notes write themselves in stroke by stroke (IntersectionObserver). 2–3 notes per page max.
+4. **Layer tabs:** three paper tabs (design / product / engineering) fixed on the right edge on every page. Design is always on. Product slides a translucent vellum sheet over the page with dusty-rose handwritten annotations (key decisions, metrics). Engineering slides a blueprint vellum sheet with cherry measurement lines, token names, stack tags, and repo links. Paper-sliding animation. State in URL param + localStorage (try/catch).
+5. **Doodle pad** (playground/about): hold Shift or toggle "drawing mode" to draw in cherry ink on a vellum sheet; "clear" erases. Not persisted.
+
+### Later (not v1, don't build unless I ask)
+- Guestbook: "leave a note on the drafting table." Persisted visitor notes with an approval queue (database + API + simple admin page + rate limiting).
+- Ghost cursors / any other extras.
+
+### Motion rules
+- Framer Motion for sheets/springs; SVG stroke-dasharray for drawing/handwriting.
+- Springs, not linear easing. Paper should feel soft and slightly floaty.
+- Respect `prefers-reduced-motion`: replace movement with simple fades, skip the intro.
+- Keep animations cheap (transform/opacity only). Lighthouse 90+.
+
+## Pages
+- **Home:** nav ("tanvi" wordmark left; work, playground, about, say hi right) → drafting intro / hero ("hi, i'm tanvi." + "I design products, shape what gets built, and get into the code when it helps." + mono line "product designer · pm · engineer — georgia tech '27 — currently at bricklayer ai, previously visa") → "selected work." (4 exploded project cards, staggered 2-col) → "also built." (3 small cards) → "behind the layers." about teaser (taped photo, "that's me ↑") → footer.
+- **Case study** (`/work/[slug]`): see format below.
+- **About**, **Playground** (side projects + doodle pad), **404** ("this page got lost in the stack").
+- **Footer:** "designed in figma, built in vs code, fueled by café lattes." / "that's the bottom. say hi?" with email, linkedin, github, resume links / mono "tanvi dhuri — built in layers."
+
+## Case study format (matches my existing case studies)
+- Header: "← back to work", metadata row (role · timeline · team), status tag, "try it live →" if applicable, large 16:9 hero on a vellum sheet, then the title written as a claim.
+- **Sticky left sidebar** section nav: vertical list of small stacked paper tabs in IBM Plex Mono, active section highlighted in dusty rose, thin cherry vertical progress line. On mobile → "on this page ↓" dropdown at top. Layer tabs stay on the right edge.
+- Sections, each = small mono label ("01 / impact") + large Fraunces heading written as a full-sentence claim + clean DM Sans body, major sections end in a 16:9 image:
+  1. impact: outcome-first bullets, each with a number
+  2. overview: 2 short paragraphs, no visuals
+  3. research / the audit: "My hypothesis going in" + method + big standalone metric callout
+  4. key decisions: "Instead of: / I asked:" reframing block + 3 numbered decisions (bold lead-in, prose, nested bullets)
+  5. how it's built: blueprint vellum sheet with architecture diagram + small code snippet
+  6. results: big metric callout + before/after comparison
+  7. reflection: claim heading, 2 short paragraphs, closing question in italics
+- End: "next case study →" exploded vellum card, contact line, footer.
+- Case study content lives in MDX files with frontmatter. Body text stays clean and readable; personality comes from annotations, vellum, motion.
 
 ## Projects
-Projects will change, so keep all project data in one typed file (`src/data/projects.ts`: title, flight code, status, gate, summary, role, team, timeline, links) plus one MDX file per case study in `content/projects/`. Adding, removing, or reordering a project should only mean editing that data file.
+Projects will change, so keep all project data in one typed file (`src/data/projects.ts`: slug, title, summary, role, year, status, product note, eng tag, links, order) plus one MDX file per case study in `content/work/`. Adding/removing/reordering a project should only mean editing that data file.
 
-Current plan (in order):
-1. Bricklayer AI — Community Edition onboarding (11 steps → 4), Compare Runs, alerts framework (genericized/invented data only)
-2. Misread Score (+ Misread Bench) — research → shipped tool; live at https://misread-score.vercel.app/
-3. Visa — AI-assisted design system workflow (no confidential data; redraw visuals)
-4. Options For All — accessibility redesign, A/B testing, +20% satisfaction / +35% engagement
-5. Tab — Stripe invoicing tool (optional 5th / Playground); live at https://tab-ejp7.vercel.app
+Current lineup:
+1. **Misread Score:** "A tool that flags misleading AI-generated charts before they're published." Research, design and build. Status: shipped (used by a Georgia Tech research group). Live: https://misread-score.vercel.app/
+2. **Bricklayer AI:** "Redesigned onboarding for an AI security platform: 11 steps → 4." Product design. Status: prototype. Genericized/invented data only.
+3. **Visa:** "An AI-assisted workflow that turns design-system components into audited code." Design ops intern. Status: internship. No confidential data; redraw visuals.
+4. **Options For All:** "An accessible redesign for a nonprofit, tested with real users." UX design. Status: a/b tested (+35% engagement, +20% satisfaction). Did not launch; never call it "shipped."
+Also built (small cards): Tab (Stripe invoicing tool, live: https://tab-ejp7.vercel.app), Tidy Tokens (Figma plugin), Light Up the City (Game Boy Advance game).
+
+Never invent metrics, team members, or outcomes. Use clearly marked placeholders like [timeline] when info is missing.
 
 ## Stack
 - Next.js (App Router) + TypeScript, deployed on Vercel
-- Styling: CSS variables as design tokens (single source of truth in `src/styles/tokens.css`), CSS Modules for components. No Tailwind.
-- Case studies in MDX with frontmatter
-- Motion: Framer Motion; must respect `prefers-reduced-motion`
+- Styling: CSS variables as design tokens (single source of truth in `src/styles/tokens.css`) + CSS Modules. No Tailwind.
+- MDX for case studies
+- Framer Motion for animation
 
 ## Rules
-- Mobile fallbacks: departures board → simple list; subway map → bottom nav; hover previews → tap.
-- Accessible: semantic HTML, keyboard navigable, visible focus, AA contrast, alt text, no autoplay sound.
+- Mobile: project cards stack in one column; exploded hover becomes tap-to-expand; layer tabs become a small floating pill that opens a bottom sheet; sidebar nav becomes a dropdown; pencil cursor off on touch.
+- Accessible: semantic HTML, keyboard navigable (all hovers also work on focus), visible focus states, AA contrast (mono labels must pass), alt text, no autoplay sound.
 - Performance: Lighthouse 90+; lazy-load images and heavy animation.
-- The theme lives in the wrapper (home, nav, transitions, contact). Case study body text stays clean and readable.
 - Keep components small and readable.
