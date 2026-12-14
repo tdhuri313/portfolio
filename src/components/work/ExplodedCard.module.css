@@ -1,0 +1,225 @@
+.card {
+  /* children size against the card, so the same component works in the
+     2-col home grid, a single mobile column and the case-study footer */
+  container-type: inline-size;
+  position: relative;
+  display: grid;
+  gap: var(--space-4);
+  border-radius: var(--radius-sheet);
+}
+
+.card:has(.link:focus-visible) {
+  outline: 2px solid var(--black-cherry);
+  outline-offset: 6px;
+}
+
+/* ---------- stage ---------- */
+
+.stage {
+  --pad: var(--space-4);
+  --gutter: 3.25rem; /* room for "01"-style labels on narrow cards */
+  position: relative;
+  height: clamp(17rem, 62cqi, 22rem);
+  overflow: hidden;
+  border: 1px solid var(--color-rule-soft);
+  background-color: color-mix(in srgb, var(--latte) 32%, transparent);
+  background-image: var(--grain);
+}
+
+@container (min-width: 30rem) {
+  .stage {
+    --gutter: 11rem; /* full "01 / engineering" labels, plus room for the top sheet growing in perspective */
+  }
+}
+
+/* where the strips live; perspective lives here so all three share one vanishing point */
+.table {
+  position: absolute;
+  inset: var(--pad) var(--gutter) var(--pad) 6%;
+  perspective: 1500px;
+}
+
+/* three strips stacked at the bottom, 3.2 strip-heights = 3 sheets + two 10% gaps */
+.sheet {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: calc(100% / 3.2);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-sheet);
+  background-image: var(--grain);
+  backdrop-filter: blur(var(--vellum-blur));
+  box-shadow: var(--shadow-sheet-lifted);
+  will-change: transform, opacity;
+}
+
+.sheetDesign {
+  background-color: color-mix(in srgb, var(--cream) 80%, transparent);
+}
+
+.sheetProduct {
+  background-color: color-mix(in srgb, var(--dusty-rose) 76%, transparent);
+}
+
+.sheetEngineering {
+  background-color: color-mix(in srgb, var(--cream) 75%, transparent);
+}
+
+/* label + cherry leader line, sitting in the gutter; it's inside the sheet so it tilts with it */
+.label {
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding-left: var(--space-2);
+  transform: translateY(-50%);
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  letter-spacing: var(--tracking-mono);
+  color: var(--color-label);
+}
+
+.leader {
+  display: block;
+  width: calc(var(--leader-line) * 0.6);
+  height: 1px;
+  background: var(--cherry);
+}
+
+.labelName {
+  display: none;
+}
+
+@container (min-width: 30rem) {
+  .leader {
+    width: var(--leader-line);
+  }
+
+  .labelName {
+    display: inline;
+  }
+}
+
+/* ---------- resting face: one clean card, with two sheets peeking out behind it ---------- */
+
+.resting {
+  position: absolute;
+  inset: var(--pad);
+}
+
+.resting::before,
+.resting::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--color-rule-soft);
+  border-radius: var(--radius-sheet);
+}
+
+.resting::before {
+  background: color-mix(in srgb, var(--dusty-rose) 55%, transparent);
+  transform: translate(5px, -5px) rotate(0.6deg);
+}
+
+.resting::after {
+  background-color: color-mix(in srgb, var(--cream) 85%, transparent);
+  background-image: var(--grain);
+  box-shadow: var(--shadow-sheet);
+}
+
+/* face content sits above the ::after sheet */
+.resting > * {
+  z-index: 1;
+}
+
+/* ---------- touch toggle ---------- */
+
+.toggle {
+  position: relative;
+  z-index: 2; /* above the stretched link */
+  margin-left: auto;
+  display: none;
+  align-items: center;
+  min-height: var(--tap-min);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-chip);
+  background: var(--cream);
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  letter-spacing: var(--tracking-mono);
+  color: var(--color-label);
+  cursor: pointer;
+}
+
+.toggle[aria-pressed="true"] {
+  background: var(--dusty-rose);
+}
+
+@media (hover: none) {
+  .toggle {
+    display: inline-flex;
+  }
+}
+
+/* ---------- caption ---------- */
+
+.caption {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.eyebrow,
+.mono {
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  letter-spacing: var(--tracking-mono);
+  color: var(--color-label);
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+
+.title {
+  font-size: var(--text-h2);
+}
+
+.link {
+  color: var(--color-heading);
+  text-decoration: none;
+}
+
+.link:focus-visible {
+  outline: none; /* the whole card gets the ring instead, see .card:has() */
+}
+
+.link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.summary {
+  max-width: 44ch;
+}
+
+.cta {
+  width: fit-content;
+  font-size: var(--text-small);
+  font-weight: 600;
+  color: var(--color-link);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 50%, transparent);
+  text-underline-offset: 4px;
+}
+
+.card[data-open="true"] .cta {
+  text-decoration-color: currentColor;
+}

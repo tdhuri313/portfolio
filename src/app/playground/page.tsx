@@ -16,7 +16,7 @@ export default function PlaygroundPage() {
       <ul role="list" className={styles.grid}>
         {getAlsoBuilt().map((project) => (
           <li key={project.slug}>
-            <ProjectCard project={project} size="small" />
+            <ProjectCard project={project} />
           </li>
         ))}
       </ul>

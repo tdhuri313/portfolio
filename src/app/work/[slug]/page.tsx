@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { CaseStudyHeader } from "@/components/case-study/CaseStudyHeader";
 import { Section } from "@/components/case-study/MdxBlocks";
 import { SectionNav } from "@/components/case-study/SectionNav";
+import { ExplodedCard } from "@/components/work/ExplodedCard";
 import { caseStudySlugs, getNextProject, getProject } from "@/data/projects";
 import styles from "./page.module.css";
 
@@ -26,7 +28,35 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
   return { title: project.title, description: frontmatter.description };
 }
 
-export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]">) {
+/*
+ * The page itself never awaits params: with Partial Prefetching, reading URL data
+ * outside <Suspense> ties the prefetched shell to one slug. The shell is the
+ * container + a paper-shaped fallback, shared by every case study link.
+ */
+export default function CaseStudyPage({ params }: PageProps<"/work/[slug]">) {
+  return (
+    <article className={`container ${styles.page}`}>
+      <Suspense fallback={<CaseStudyFallback />}>
+        <CaseStudy params={params} />
+      </Suspense>
+    </article>
+  );
+}
+
+/** Mirrors the header's footprint (back link + 16:9 hero sheet) so nothing shifts when it streams in. */
+function CaseStudyFallback() {
+  return (
+    <div className={styles.fallback} aria-busy="true">
+      <Link href="/#work" className={styles.fallbackBack}>
+        <span aria-hidden="true">←</span> back to work
+      </Link>
+      <div className={styles.fallbackHero} />
+      <span className="visually-hidden">loading case study</span>
+    </div>
+  );
+}
+
+async function CaseStudy({ params }: Pick<PageProps<"/work/[slug]">, "params">) {
   const { slug } = await params;
   const { project, Content, frontmatter } = await loadCaseStudy(slug);
   const next = getNextProject(slug);
@@ -39,7 +69,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
   };
 
   return (
-    <article className={`container ${styles.page}`}>
+    <>
       <CaseStudyHeader
         project={project}
         frontmatter={frontmatter}
@@ -57,17 +87,17 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
 
           {next && (
             <nav className={styles.next} aria-label="next case study">
-              <Link href={`/work/${next.slug}`} className={styles.nextCard}>
-                <span className={styles.eyebrow}>
-                  next case study <span aria-hidden="true">→</span>
-                </span>
-                <span className={styles.nextTitle}>{next.title}</span>
-                <span>{next.summary}</span>
-              </Link>
+              <div className={styles.nextCard}>
+                <ExplodedCard
+                  project={next}
+                  figure={caseStudySlugs().indexOf(next.slug) + 1}
+                  eyebrow="next case study →"
+                />
+              </div>
             </nav>
           )}
         </div>
       </div>
-    </article>
+    </>
   );
 }

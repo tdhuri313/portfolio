@@ -16,7 +16,9 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={fontVariables}>
+    // data-scroll-behavior lets Next.js turn smooth scrolling off during route changes,
+    // so new pages start at the top instantly instead of animating there
+    <html lang="en" className={fontVariables} data-scroll-behavior="smooth">
       <body>
         <a href="#main" className="skip-link">
           skip to content

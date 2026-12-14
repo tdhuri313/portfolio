@@ -51,7 +51,7 @@ export const projects: Project[] = [
     role: "product design",
     year: "2026",
     status: "prototype",
-    productNote: "[your note]",
+    productNote: "audit → jira epic → 11 steps to 4",
     engTag: "react · vercel prototype",
     links: {},
     order: 2,

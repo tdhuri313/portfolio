@@ -1,0 +1,117 @@
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  letter-spacing: var(--tracking-mono);
+  color: var(--color-label);
+}
+
+/* shared by the three strips: content fills the sheet, nothing spills out */
+.design,
+.product,
+.engineering {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  padding: var(--space-2) var(--space-4);
+}
+
+/* 01 / design */
+.design {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 34%;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.designText {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.designTitle {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-variation-settings: var(--display-variation);
+  font-size: clamp(1.1rem, 2.4vw, 1.6rem);
+  line-height: 1;
+  color: var(--color-heading);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fig {
+  display: grid;
+  place-items: end start;
+  height: 78%;
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--color-rule-soft);
+  background: color-mix(in srgb, var(--latte) 60%, transparent);
+}
+
+/* 02 / product: ink handwriting on dusty-rose vellum (rose text on cream fails contrast) */
+.product {
+  display: grid;
+  align-content: center;
+  gap: var(--space-1);
+}
+
+.note {
+  font-family: var(--font-hand);
+  font-size: clamp(1.2rem, 2.4vw, 1.55rem);
+  line-height: 1.05;
+  color: var(--black-cherry);
+}
+
+/* 03 / engineering */
+.engineering {
+  display: grid;
+  align-content: center;
+  gap: var(--space-1);
+}
+
+.measure {
+  position: absolute;
+  inset: var(--space-1) var(--space-3);
+  width: calc(100% - 2 * var(--space-3));
+  height: calc(100% - 2 * var(--space-1));
+  fill: none;
+  stroke: var(--cherry);
+  stroke-width: 1;
+}
+
+.token {
+  width: fit-content;
+  padding: 0 var(--space-1);
+  border: 1px solid var(--color-rule);
+  background: color-mix(in srgb, var(--cream) 85%, transparent);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--black-cherry);
+}
+
+/* resting face */
+.resting {
+  position: absolute;
+  inset: 0;
+  padding: var(--space-4);
+}
+
+.restingFig {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: var(--space-2);
+  height: 100%;
+}
+
+.placeholder {
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--color-rule-soft);
+  background: color-mix(in srgb, var(--latte) 55%, transparent);
+  background-image: var(--grain);
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  color: var(--color-label);
+}

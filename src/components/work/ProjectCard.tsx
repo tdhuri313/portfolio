@@ -3,8 +3,8 @@ import type { Project } from "@/data/projects";
 import { StatusTag } from "@/components/ui/StatusTag";
 import styles from "./ProjectCard.module.css";
 
-// Flat placeholder card. The exploded vellum-stack version replaces this later.
-export function ProjectCard({ project, size = "large" }: { project: Project; size?: "large" | "small" }) {
+// Small flat card for "also built". Featured work uses ExplodedCard.
+export function ProjectCard({ project }: { project: Project }) {
   const content = (
     <>
       <div className={styles.meta}>
@@ -13,15 +13,14 @@ export function ProjectCard({ project, size = "large" }: { project: Project; siz
           {project.role} · {project.year}
         </span>
       </div>
-      <h3 className={size === "large" ? styles.titleLarge : styles.titleSmall}>{project.title}</h3>
+      <h3 className={styles.title}>{project.title}</h3>
       <p className={styles.summary}>{project.summary}</p>
-      {size === "large" && <p className={styles.mono}>{project.engTag}</p>}
     </>
   );
 
   if (project.hasCaseStudy) {
     return (
-      <Link href={`/work/${project.slug}`} className={`${styles.card} ${styles[size]}`}>
+      <Link href={`/work/${project.slug}`} className={styles.card}>
         {content}
         <span className={styles.cta}>
           view case study <span aria-hidden="true">→</span>
@@ -31,7 +30,7 @@ export function ProjectCard({ project, size = "large" }: { project: Project; siz
   }
 
   return (
-    <article className={`${styles.card} ${styles[size]}`}>
+    <article className={styles.card}>
       {content}
       {project.links.live && (
         <a href={project.links.live} className={styles.cta} target="_blank" rel="noreferrer">

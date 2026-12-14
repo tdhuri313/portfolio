@@ -1,4 +1,5 @@
 import { SectionLabel } from "@/components/ui/SectionLabel";
+import { ExplodedCard } from "@/components/work/ExplodedCard";
 import { ProjectCard } from "@/components/work/ProjectCard";
 import { getAlsoBuilt, getFeatured } from "@/data/projects";
 import Link from "next/link";
@@ -27,9 +28,9 @@ export default function HomePage() {
           selected work.
         </h2>
         <ul role="list" className={styles.workGrid}>
-          {getFeatured().map((project) => (
+          {getFeatured().map((project, index) => (
             <li key={project.slug}>
-              <ProjectCard project={project} />
+              <ExplodedCard project={project} figure={index + 1} />
             </li>
           ))}
         </ul>
@@ -43,7 +44,7 @@ export default function HomePage() {
         <ul role="list" className={styles.alsoGrid}>
           {getAlsoBuilt().map((project) => (
             <li key={project.slug}>
-              <ProjectCard project={project} size="small" />
+              <ProjectCard project={project} />
             </li>
           ))}
         </ul>
