@@ -1,0 +1,177 @@
+.stack {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-layer-sheet);
+  overflow: hidden; /* sheets start off-screen to the right */
+  pointer-events: none; /* the page stays fully clickable through the vellum */
+}
+
+/*
+ * Taller and wider than the viewport, pivoting on the middle of its leading edge:
+ * while it's tipped, the top/bottom corners and the right side stay off-screen,
+ * so the only edge you see is the one crossing the page.
+ */
+.sheet {
+  position: absolute;
+  inset: -25vh -6vw -25vh 0;
+  transform-origin: 0 50%;
+  border-left: 1px solid var(--sheet-edge);
+  box-shadow: var(--shadow-sheet-edge);
+  will-change: transform;
+}
+
+/* half-strength grain: the page already has its own, a full second layer would muddy the text */
+.sheet::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--grain);
+  opacity: 0.5;
+}
+
+/* a thin lit strip just inside the edge: reads as the cut thickness of the paper */
+.sheet::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: 3px;
+  background: linear-gradient(to right, color-mix(in srgb, var(--cream) 85%, transparent), transparent);
+}
+
+/* product: warm rose paper */
+.product {
+  --sheet-edge: var(--layer-product-edge);
+  background-color: var(--layer-product-tint);
+}
+
+/* engineering: blueprint paper, 24px grid with a heavier line every 5 cells */
+.engineering {
+  --sheet-edge: var(--layer-eng-edge);
+  background-color: var(--layer-eng-tint);
+  background-image:
+    linear-gradient(to right, var(--layer-eng-grid-major) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--layer-eng-grid-major) 1px, transparent 1px),
+    linear-gradient(to right, var(--layer-eng-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--layer-eng-grid) 1px, transparent 1px);
+  background-size:
+    120px 120px,
+    120px 120px,
+    24px 24px,
+    24px 24px;
+  /* the sheet starts 25vh above the viewport; shift the grid so it lines up with the page top */
+  background-position: 0 25vh;
+}
+
+/*
+ * Corner label naming the sheet. It runs vertically up the left gutter, so it never
+ * slides under page text as you scroll. The bottom offset undoes the sheet's oversize.
+ */
+.label {
+  position: absolute;
+  left: calc(var(--gutter) / 2);
+  bottom: calc(25vh + var(--space-4));
+  translate: -50% 0;
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  letter-spacing: var(--tracking-mono);
+  color: var(--color-label);
+}
+
+/* with both sheets on, the product label sits higher up the gutter, clear of the engineering one */
+.handLabel {
+  bottom: calc(25vh + var(--space-4) + 20rem); /* past the ~280px engineering label, plus 24px */
+  font-family: var(--font-hand);
+  font-size: var(--text-hand);
+  letter-spacing: 0;
+  rotate: 178deg; /* the vertical flip plus a 2° hand-placed tilt */
+}
+
+/* ---- blueprint: mirrors .container so the lines sit on the real content edges ---- */
+
+.frame {
+  position: absolute;
+  inset: 25vh 6vw 25vh 0;
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  border-inline: 1px dashed var(--layer-eng-line);
+}
+
+.content {
+  position: relative;
+  height: 100%;
+  border-inline: 1px dashed var(--layer-eng-line);
+}
+
+/* a dimension line: hairline with end ticks, mono label centred on it */
+.dimension {
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  border-top: 1px solid var(--cherry);
+}
+
+.dimension::before,
+.dimension::after {
+  content: "";
+  position: absolute;
+  top: -5px;
+  height: 9px;
+  border-left: 1px solid var(--cherry);
+}
+
+.dimension::before {
+  left: 0;
+}
+
+.dimension::after {
+  right: 0;
+}
+
+.gutterDim {
+  top: 30%;
+  right: 100%;
+  width: var(--gutter);
+}
+
+/* the gutter is narrower than a horizontal label, so this one runs vertically,
+   hanging just under the line in the middle of the gutter: always inside the viewport */
+.gutterDim .dimLabel {
+  position: absolute;
+  top: var(--space-2);
+  left: 50%;
+  translate: -50% 0;
+  transform: none;
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+  padding: var(--space-1) 0;
+}
+
+.dimLabel {
+  transform: translateY(-50%);
+  padding-inline: var(--space-1);
+  background: var(--cream);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: var(--tracking-mono);
+  color: var(--color-label);
+  white-space: nowrap;
+}
+
+/* narrow screens: the gutter is too small to label (the layer pill says what's on) */
+@media (max-width: 767px) {
+  .gutterDim .dimLabel,
+  .label {
+    display: none;
+  }
+}
+
+/* keep in step with .container's desktop padding in globals.css */
+@media (min-width: 768px) {
+  .frame {
+    padding-right: max(var(--gutter), calc(var(--tabs-width) + var(--space-5)));
+  }
+}

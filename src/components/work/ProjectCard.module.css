@@ -1,4 +1,6 @@
 .card {
+  container-type: inline-size; /* lets the padding label hide on narrow cards */
+  position: relative; /* anchors the padding redline */
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
@@ -52,4 +54,19 @@
 a.card:hover .cta,
 .cta:hover {
   text-decoration-color: currentColor;
+}
+
+/* engineering redline on the card's real bottom padding (keep in step with .card). Its label
+   sits inside the card, left of the bracket, where the row beside the left-aligned cta is empty */
+.padLine {
+  bottom: 0;
+  right: var(--space-4);
+  height: var(--space-4);
+}
+
+/* a narrow card has no room beside its cta for the label: keep just the bracket */
+@container (max-width: 21rem) {
+  .padLabel {
+    display: none;
+  }
 }

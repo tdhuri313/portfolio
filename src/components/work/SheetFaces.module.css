@@ -83,6 +83,8 @@
 
 .token {
   width: fit-content;
+  max-width: 100%;
+  overflow-wrap: anywhere; /* long stacks wrap inside the strip */
   padding: 0 var(--space-1);
   border: 1px solid var(--color-rule);
   background: color-mix(in srgb, var(--cream) 85%, transparent);

@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { LayerProvider } from "@/components/layers/LayerProvider";
+import { LayerSheets } from "@/components/layers/LayerSheets";
+import { LayerTabs } from "@/components/layers/LayerTabs";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { fontVariables } from "./fonts";
@@ -23,11 +26,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <a href="#main" className="skip-link">
           skip to content
         </a>
-        <SiteHeader />
-        <main id="main" tabIndex={-1}>
-          {children}
-        </main>
-        <SiteFooter />
+        <LayerProvider>
+          <SiteHeader />
+          <main id="main" tabIndex={-1}>
+            {children}
+          </main>
+          <SiteFooter />
+          {/* after the page in DOM order, so tabs come last in the tab sequence */}
+          <LayerSheets />
+          <LayerTabs />
+        </LayerProvider>
       </body>
     </html>
   );

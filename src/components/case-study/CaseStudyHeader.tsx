@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { LayerNote } from "@/components/layers/LayerNote";
+import { SpecLabel } from "@/components/layers/SpecLabel";
 import { StatusTag } from "@/components/ui/StatusTag";
 import type { Project } from "@/data/projects";
 import { Figure } from "./MdxBlocks";
@@ -46,6 +48,11 @@ export function CaseStudyHeader({ project, frontmatter, number }: Props) {
             </a>
           )}
         </div>
+      </div>
+
+      <div className={styles.layerNotes}>
+        <LayerNote layer="product">{project.productNote}</LayerNote>
+        <SpecLabel stack={project.engTag} repo={project.links.repo} title={project.title} />
       </div>
 
       <Figure alt={frontmatter.heroAlt} src={frontmatter.heroSrc} preload />

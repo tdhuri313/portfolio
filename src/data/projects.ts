@@ -21,7 +21,7 @@ export type Project = {
   status: ProjectStatus;
   /** short dusty-rose product-layer note */
   productNote: string;
-  /** short engineering-layer stack tag */
+  /** real stack for the engineering layer (repo projects: from package.json) */
   engTag: string;
   links: { live?: string; repo?: string };
   order: number;
@@ -38,8 +38,11 @@ export const projects: Project[] = [
     year: "[year]",
     status: "shipped",
     productNote: "weights from study effect sizes.",
-    engTag: "web app · scoring engine",
-    links: { live: "https://misread-score.vercel.app/" },
+    engTag: "next.js · typescript · d3-scale · tailwind · vitest",
+    links: {
+      live: "https://misread-score.vercel.app/",
+      repo: "https://github.com/tdhuri313/misread-score",
+    },
     order: 1,
     tier: "featured",
     hasCaseStudy: true,
@@ -94,8 +97,8 @@ export const projects: Project[] = [
     year: "[year]",
     status: "live",
     productNote: "[product note]",
-    engTag: "stripe",
-    links: { live: "https://tab-ejp7.vercel.app" },
+    engTag: "next.js · typescript · stripe · upstash redis · tailwind",
+    links: { live: "https://tab-ejp7.vercel.app", repo: "https://github.com/tdhuri313/tab" },
     order: 1,
     tier: "also-built",
     hasCaseStudy: false,
@@ -108,8 +111,8 @@ export const projects: Project[] = [
     year: "[year]",
     status: "plugin",
     productNote: "[product note]",
-    engTag: "figma plugin api",
-    links: {},
+    engTag: "figma plugin api · typescript · esbuild · vitest",
+    links: { repo: "https://github.com/tdhuri313/tidy-tokens" },
     order: 2,
     tier: "also-built",
     hasCaseStudy: false,
@@ -122,7 +125,7 @@ export const projects: Project[] = [
     year: "[year]",
     status: "game",
     productNote: "[product note]",
-    engTag: "game boy advance",
+    engTag: "[stack]",
     links: {},
     order: 3,
     tier: "also-built",

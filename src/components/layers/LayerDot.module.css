@@ -1,0 +1,11 @@
+.dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+
+.dot[data-on="true"] {
+  background-color: currentColor;
+}

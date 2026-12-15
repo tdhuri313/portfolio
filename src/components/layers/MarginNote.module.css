@@ -1,0 +1,192 @@
+/* hidden until the product layer is on (display:none also hides it from screen readers) */
+.note {
+  display: none;
+  pointer-events: none; /* never blocks the card or link underneath */
+  color: var(--black-cherry);
+}
+
+:global(:root[data-layer-product]) .note {
+  display: flex;
+}
+
+/* natural width: one or two lines, never squeezed below its longest word */
+.ink {
+  flex: none;
+  width: max-content;
+  max-width: 24ch;
+  rotate: var(--tilt);
+  font-family: var(--font-hand);
+  font-size: var(--text-hand-note);
+  font-weight: 600;
+  line-height: 1.2;
+  text-wrap: balance;
+  /* written in left to right once the sheet lands; hidden until then */
+  clip-path: inset(0 100% 0 0);
+}
+
+/*
+ * Marker stroke behind the lower ~half of each line only (clone repeats it per line).
+ * Black cherry passes on both what's under it: 6.6:1 on dusty rose, 5.2:1 on the bare
+ * sheets above the stroke, both layers on (see scripts/contrast.mjs).
+ */
+.mark {
+  padding: 0 0.2em;
+  background: linear-gradient(
+    to bottom,
+    transparent 42%,
+    var(--dusty-rose) 42%,
+    var(--dusty-rose) 94%,
+    transparent 94%
+  );
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.arrow,
+.reach svg {
+  flex: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* the short arrow draws via dashoffset (pathLength=1 on the path) */
+.arrow {
+  width: 2rem;
+  scale: 1 -1; /* drawn pointing down-left; mirrored to point up-left at the target above */
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1; /* undrawn */
+}
+
+/* ---------- write-in: text first, then the arrow, each note --note-stagger after the last ---------- */
+
+:global(:root[data-layer-product-landed]) .ink {
+  animation: write-in var(--note-write) var(--ease-paper) both;
+  animation-delay: calc(var(--i) * var(--note-stagger));
+}
+
+:global(:root[data-layer-product-landed]) .arrow {
+  animation: draw 0.4s ease-out both;
+  animation-delay: calc(var(--i) * var(--note-stagger) + var(--note-write) * 0.6);
+}
+
+/* the stretchy arrow can't use dashoffset (its shaft scales), so it's revealed from the note outward */
+:global(:root[data-layer-product-landed]) .reach {
+  animation: reach 0.4s ease-out both;
+  animation-delay: calc(var(--i) * var(--note-stagger) + var(--note-write) * 0.6);
+}
+
+@keyframes write-in {
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes reach {
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* ---------- below: in the flow under the target ---------- */
+
+.below {
+  width: fit-content;
+  max-width: 100%;
+  /* 24px clear of the text above and below, plus a little for the tilt */
+  margin-block: calc(var(--space-5) + var(--space-1));
+  align-items: flex-start;
+  gap: var(--space-1);
+}
+
+/* ---------- beside: [reach arrow][note] filling the row's margin column ---------- */
+
+.reach {
+  display: none;
+}
+
+@media (min-width: 1100px) {
+  .beside {
+    align-items: center;
+    gap: var(--space-2);
+    min-width: 0;
+  }
+
+  .beside .arrow {
+    display: none;
+  }
+
+  .beside .ink {
+    /* a fixed column, so notes in neighbouring rows line up on their left edge */
+    width: var(--note-col, 15rem);
+  }
+
+  .reach {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    min-width: var(--space-6);
+    height: 24px;
+    margin-left: var(--space-3); /* the tip stops just short of the target */
+    clip-path: inset(0 0 0 100%); /* undrawn */
+  }
+
+  .head {
+    width: 16px;
+    height: 24px;
+  }
+
+  .reach .shaft {
+    flex: 1; /* .reach svg is flex: none; this one stretches across the gap */
+    min-width: 0;
+    height: 24px;
+  }
+}
+
+/* where there's no margin column, a `beside` note behaves like `below` */
+@media (max-width: 1099px) {
+  .beside {
+    width: fit-content;
+    max-width: 100%;
+    margin-block: calc(var(--space-5) + var(--space-1));
+    align-items: flex-start;
+    gap: var(--space-1);
+  }
+}
+
+/* reduced motion: no writing or drawing, the note fades in whole */
+@media (prefers-reduced-motion: reduce) {
+  .ink {
+    clip-path: none;
+    opacity: 0;
+  }
+
+  .arrow {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+
+  .reach {
+    clip-path: none;
+    opacity: 0;
+  }
+
+  :global(:root[data-layer-product-landed]) .ink,
+  :global(:root[data-layer-product-landed]) .arrow,
+  :global(:root[data-layer-product-landed]) .reach {
+    animation-name: fade-in;
+  }
+}
+
+@keyframes fade-in {
+  to {
+    opacity: 1;
+  }
+}

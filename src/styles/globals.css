@@ -130,3 +130,17 @@ ol[role="list"] {
     transition-duration: 1ms !important;
   }
 }
+
+/* desktop: keep content clear of the fixed layer tabs on the right edge */
+@media (min-width: 768px) {
+  .container {
+    padding-right: max(var(--gutter), calc(var(--tabs-width) + var(--space-5)));
+  }
+}
+
+/* page content stacks above the layer sheets, which slide over the paper but under the ink,
+   so text keeps its contrast with any combination of layers on */
+body > :is(header, main, footer) {
+  position: relative;
+  z-index: var(--z-page);
+}

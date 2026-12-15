@@ -9,6 +9,8 @@ import type { Transition } from "motion/react";
 export const paperSpring = {
   open: { type: "spring", visualDuration: 0.54, bounce: 0.18 },
   settle: { type: "spring", visualDuration: 0.7, bounce: 0.28 },
+  /* a full layer sheet crossing the page: heavier paper, so ~600ms and only a small overshoot */
+  slide: { type: "spring", visualDuration: 0.6, bounce: 0.12 },
 } satisfies Record<string, Transition>;
 
 /** Used instead of movement when the visitor prefers reduced motion. */

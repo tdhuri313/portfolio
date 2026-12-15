@@ -4,6 +4,9 @@ import Link from "next/link";
 import { useState, type FocusEvent, type KeyboardEvent, type PointerEvent } from "react";
 import { motion, useReducedMotion, type Transition } from "motion/react";
 import type { Project } from "@/data/projects";
+import { MarginNote } from "@/components/layers/MarginNote";
+import { Redline } from "@/components/layers/Redline";
+import { SpecLabel } from "@/components/layers/SpecLabel";
 import { StatusTag } from "@/components/ui/StatusTag";
 import { paperFade, paperSpring } from "@/lib/motion";
 import { DesignFace, EngineeringFace, ProductFace, RestingFace } from "./SheetFaces";
@@ -78,6 +81,8 @@ export function ExplodedCard({ project, figure, eyebrow }: Props) {
       onKeyDown={onKeyDown}
     >
       {/* the stage is pure illustration; its text is repeated in the caption below */}
+      {/* engineering redline on the stage's real inner padding (--pad) */}
+      <Redline property="padding" token="--space-4" i={figure} className={styles.padLine} />
       <div className={styles.stage} aria-hidden="true">
         <div className={styles.table}>
           {LAYERS.map((layer, index) => (
@@ -145,9 +150,21 @@ export function ExplodedCard({ project, figure, eyebrow }: Props) {
           </Link>
         </h3>
         <p className={styles.summary}>{project.summary}</p>
+        {/* in the flow, right-aligned under the summary, arrow up at it: clear of every line of text */}
+        <MarginNote i={figure} tilt={figure % 2 ? -2 : 1.5} decorative className={styles.productNote}>
+          {project.productNote}
+        </MarginNote>
         <p className="visually-hidden">
           Product note: {project.productNote}. Built with: {project.engTag}.
         </p>
+        {/* layer annotations: decorative copies of the sr-only line above, except the repo link */}
+        <SpecLabel
+          stack={project.engTag}
+          repo={project.links.repo}
+          title={project.title}
+          stackDecorative
+          i={figure}
+        />
         <span className={styles.cta} aria-hidden="true">
           view case study →
         </span>

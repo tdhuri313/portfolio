@@ -1,0 +1,204 @@
+/* ---------- shared tab / chip look: a paper tab with a status dot ---------- */
+
+.tab,
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3); /* keeps the dot clearly apart from the label */
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
+  border: 1px solid var(--color-rule);
+  background-color: var(--cream);
+  background-image: var(--grain);
+  color: var(--color-label);
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  letter-spacing: var(--tracking-mono);
+  box-shadow: 1px 2px 7px color-mix(in srgb, var(--ink) 15%, transparent);
+}
+
+button.tab,
+button.chip {
+  cursor: pointer;
+}
+
+button.tab:hover,
+button.chip:hover {
+  background-color: var(--latte);
+}
+
+.design[data-on="true"] {
+  border-color: var(--black-cherry);
+  background-color: var(--black-cherry);
+  color: var(--cream);
+}
+
+.product[data-on="true"] {
+  background-color: var(--dusty-rose);
+}
+
+/* engineering "on" borrows the blueprint grid so it doesn't read as a second design tab */
+.engineering[data-on="true"] {
+  border-color: var(--cherry);
+  background-color: var(--latte);
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--cherry) 22%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--cherry) 22%, transparent) 1px, transparent 1px);
+  background-size: 6px 6px;
+}
+
+/* ---------- desktop: vertical tabs on the right edge ---------- */
+
+.edge {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .edge {
+    position: fixed;
+    top: var(--tabs-top);
+    right: 0;
+    z-index: var(--z-layer-tabs);
+    display: grid;
+    /* 1fr rows all grow to the tallest tab, so the three stay evenly sized whatever the labels */
+    grid-auto-rows: 1fr;
+    justify-items: end;
+    gap: 2px;
+  }
+
+  .tab {
+    width: var(--tabs-width);
+    /* vertical text: block padding is the space before/after the label, inline is the sides */
+    padding-block: var(--space-5);
+    padding-inline: var(--space-2);
+    border-right: 0;
+    border-radius: var(--space-1) 0 0 var(--space-1);
+    writing-mode: vertical-rl;
+    /* an "on" tab is pulled out of the stack a little, like a real index tab */
+    transition: width var(--duration-base) var(--ease-paper),
+      background-color var(--duration-fast) ease-out;
+  }
+
+  .tab[data-on="true"] {
+    width: calc(var(--tabs-width) + var(--space-2));
+  }
+
+  .mobile {
+    display: none;
+  }
+}
+
+/* ---------- mobile: floating pill + bottom sheet ---------- */
+
+.pill {
+  position: fixed;
+  right: var(--space-4);
+  bottom: var(--space-4);
+  z-index: var(--z-layer-tabs);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--tap-min);
+  padding: 0 var(--space-4);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-chip);
+  background-color: var(--cream);
+  background-image: var(--grain);
+  box-shadow: var(--shadow-sheet-lifted);
+  color: var(--color-label);
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  letter-spacing: var(--tracking-mono);
+  cursor: pointer;
+}
+
+.pillCount {
+  color: var(--ink);
+}
+
+/* three tiny offset sheets: the "layers" glyph */
+.pillStack {
+  position: relative;
+  width: 14px;
+  height: 12px;
+  border: 1px solid currentColor;
+  border-radius: 1px;
+  box-shadow: 2px -2px 0 -1px var(--cream), 2px -2px 0 0 currentColor;
+}
+
+.dialog {
+  /* the dialog is just a full-screen positioning box; the sheet inside is the paper */
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: hidden;
+}
+
+.dialog::backdrop {
+  background: color-mix(in srgb, var(--ink) 28%, transparent);
+}
+
+.sheet {
+  position: absolute;
+  inset: auto 0 0;
+  padding: var(--space-5) var(--gutter) calc(var(--space-6) + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--color-rule);
+  border-radius: var(--space-3) var(--space-3) 0 0;
+  background-color: var(--cream);
+  background-image: var(--grain);
+  box-shadow: 0 -6px 24px color-mix(in srgb, var(--ink) 14%, transparent);
+  color: var(--color-text);
+}
+
+.sheetHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-4);
+}
+
+.sheetTitle {
+  font-size: var(--text-h3);
+}
+
+.done {
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
+  border: 0;
+  background: none;
+  color: var(--color-link);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.rows {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 9.5rem 1fr;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.chip {
+  justify-content: flex-start;
+  padding-inline: var(--space-3);
+  border-radius: var(--space-1);
+}
+
+.hint {
+  font-size: var(--text-small);
+  line-height: 1.35;
+}

@@ -1,0 +1,94 @@
+/* hidden until the engineering layer is on (display:none also hides it from screen readers) */
+.spec {
+  display: none;
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--layer-eng-line);
+  background-color: var(--cream);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  letter-spacing: var(--tracking-mono);
+  color: var(--color-label);
+  opacity: 0;
+}
+
+:global(:root[data-layer-engineering]) .spec {
+  display: block;
+}
+
+/* a small tab on the top edge, like a drawing's title block */
+.tab {
+  position: absolute;
+  top: 0;
+  left: var(--space-3);
+  translate: 0 -55%;
+  padding: 0 var(--space-1);
+  background: var(--cream);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.6875rem;
+}
+
+.rows {
+  display: grid;
+  gap: var(--space-1);
+}
+
+/* "stack /" and its value side by side when there's room; the value drops under it in a narrow card */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-3);
+}
+
+.row dt::after {
+  content: " /";
+}
+
+.row dd {
+  flex: 1 1 14ch;
+  margin: 0;
+  overflow-wrap: anywhere; /* only the repo url ever needs it: stacks break at their spaces */
+}
+
+/* sits above a card's stretched link so it stays clickable */
+.link {
+  position: relative;
+  z-index: 3;
+  color: var(--color-link);
+}
+
+:global(:root[data-layer-engineering-landed]) .spec {
+  animation: spec-in 0.35s var(--ease-paper) both;
+  animation-delay: calc(var(--i) * var(--note-stagger) + var(--redline-draw));
+}
+
+@keyframes spec-in {
+  from {
+    opacity: 0;
+    translate: 0 4px;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* reduced motion: fade only, no travel */
+@media (prefers-reduced-motion: reduce) {
+  :global(:root[data-layer-engineering-landed]) .spec {
+    animation-name: fade-in;
+  }
+}

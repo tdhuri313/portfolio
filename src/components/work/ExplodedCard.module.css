@@ -223,3 +223,22 @@
 .card[data-open="true"] .cta {
   text-decoration-color: currentColor;
 }
+
+/* ---------- layer annotations ---------- */
+
+/* the stage padding redline: from the stage top (inside its 1px border) down to the resting sheet */
+.padLine {
+  top: 1px;
+  left: var(--space-6); /* near the left, so the label running right stays on narrow cards */
+  height: var(--space-4);
+}
+
+/* product margin note: right-aligned under the summary; fades out of the way while fanned open */
+.productNote {
+  justify-self: end;
+  transition: opacity var(--duration-base) ease-out;
+}
+
+.card[data-open="true"] .productNote {
+  opacity: 0.12;
+}

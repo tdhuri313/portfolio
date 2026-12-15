@@ -44,7 +44,7 @@ sections:
 
 [method]
 
-<Callout value="[metric]">[what the metric means]</Callout>
+<Callout value="[metric]" note="[product note: why this number mattered]">[what the metric means]</Callout>
 
 <Figure alt="research visual" />
 </Section>
@@ -56,10 +56,16 @@ sections:
 
 1. **[decision one lead-in].** [prose]
    - [detail]
+
+   <LayerNote layer="product">[product note: the tradeoff behind this call]</LayerNote>
 2. **[decision two lead-in].** [prose]
    - [detail]
+
+   <LayerNote layer="product">[product note: the tradeoff behind this call]</LayerNote>
 3. **[decision three lead-in].** [prose]
    - [detail]
+
+   <LayerNote layer="product">[product note: the tradeoff behind this call]</LayerNote>
 
 <Figure alt="key decisions visual" />
 </Section>
@@ -68,6 +74,8 @@ sections:
 ## [how it's built claim heading]
 
 [architecture overview]
+
+<LayerNote layer="engineering" token="[token or file]">[eng note: stack / pattern]</LayerNote>
 
 ```ts
 // [small code snippet]
@@ -79,7 +87,7 @@ sections:
 <Section id="results">
 ## [results claim heading]
 
-<Callout value="[metric]">[what changed]</Callout>
+<Callout value="[metric]" note="[product note: what this changed for users]">[what changed]</Callout>
 
 [before / after comparison]
 

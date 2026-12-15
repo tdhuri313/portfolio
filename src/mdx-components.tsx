@@ -1,5 +1,6 @@
 import type { MDXComponents } from "mdx/types";
 import { Callout, Figure, Reframe, Section } from "@/components/case-study/MdxBlocks";
+import { LayerNote } from "@/components/layers/LayerNote";
 import styles from "@/components/case-study/prose.module.css";
 
 // Required by @next/mdx in the App Router. Maps markdown output to styled elements
@@ -17,6 +18,7 @@ const components: MDXComponents = {
   Callout,
   Reframe,
   Figure,
+  LayerNote,
 };
 
 export function useMDXComponents(): MDXComponents {

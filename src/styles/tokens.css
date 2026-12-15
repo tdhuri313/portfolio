@@ -73,6 +73,34 @@
   --vellum-blur: 0.7px;
   --leader-line: 1.5rem; /* cherry line from a label to its sheet */
 
+  /* layer tabs + sheets (signature interaction #4) */
+  --tabs-width: 3rem; /* desktop paper tabs; the container keeps this much clear on the right */
+  /* where the tab stack starts: ~a quarter down, but pulled up on short windows so all
+     three (~31rem tall) stay on screen. The pencil hint lines up against this too. */
+  --tabs-top: clamp(var(--space-8), 27vh, 100vh - 33rem);
+  /* tint alphas are mirrored in scripts/contrast.mjs: change both together */
+  --layer-product-tint: color-mix(in srgb, var(--dusty-rose) 28%, transparent);
+  --layer-product-edge: color-mix(in srgb, var(--black-cherry) 28%, var(--dusty-rose));
+  --layer-eng-tint: color-mix(in srgb, var(--latte) 20%, transparent);
+  --layer-eng-edge: color-mix(in srgb, var(--cherry) 70%, transparent);
+  --layer-eng-grid: color-mix(in srgb, var(--cherry) 7%, transparent);
+  --layer-eng-grid-major: color-mix(in srgb, var(--cherry) 12%, transparent);
+  --layer-eng-line: color-mix(in srgb, var(--cherry) 55%, transparent);
+  /* the leading edge: a tight contact shadow plus a wide soft one, both cast left (the sheet travels left) */
+  --shadow-sheet-edge:
+    -1px 0 2px color-mix(in srgb, var(--black-cherry) 16%, transparent),
+    -18px 0 42px color-mix(in srgb, var(--black-cherry) 15%, transparent);
+  /* annotations: wait for the sheet to land, then appear one by one */
+  --text-hand-note: clamp(1.6rem, 2.2vw, 2rem);
+  --note-stagger: 120ms;
+  --note-write: 600ms;
+  --redline-draw: 450ms;
+
+  /* stacking */
+  --z-layer-sheet: 0; /* under the page content: sheets tint the paper, never the ink */
+  --z-page: 1;
+  --z-layer-tabs: 40;
+
   /* very faint paper grain: fractal noise tinted with ink at ~12% alpha */
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .102 0 0 0 0 .078 0 0 0 0 .078 0 0 0 .12 -.028'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 

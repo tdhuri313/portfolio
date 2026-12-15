@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { LayerNote } from "@/components/layers/LayerNote";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import styles from "./prose.module.css";
 
@@ -31,12 +32,20 @@ export function Section({ id, sections = [], children }: SectionProps) {
   );
 }
 
+type CalloutProps = {
+  value: string;
+  /** product-layer note: why this number matters */
+  note?: string;
+  children: React.ReactNode;
+};
+
 /** Big standalone metric, measured off with a cherry hairline. */
-export function Callout({ value, children }: { value: string; children: React.ReactNode }) {
+export function Callout({ value, note, children }: CalloutProps) {
   return (
     <div className={styles.callout}>
       <p className={styles.calloutValue}>{value}</p>
       <p className={styles.calloutText}>{children}</p>
+      {note && <LayerNote layer="product">{note}</LayerNote>}
     </div>
   );
 }

@@ -1,0 +1,148 @@
+/* hidden until the engineering layer is on; the consumer's className positions and sizes it */
+.redline {
+  display: none;
+  position: absolute;
+  z-index: 2; /* over card surfaces */
+  pointer-events: none;
+}
+
+:global(:root[data-layer-engineering]) .redline {
+  display: block;
+}
+
+/* the cross-dimension is fixed: that's the length of the end ticks */
+.y {
+  width: 9px;
+}
+
+.x {
+  height: 9px;
+}
+
+/* ---------- the bracket: a hairline with a tick at each end ---------- */
+
+.bracket {
+  position: absolute;
+  inset: 0;
+}
+
+.y .bracket {
+  border-block: 1px solid var(--cherry);
+  background: linear-gradient(var(--cherry), var(--cherry)) center / 1px 100% no-repeat;
+  clip-path: inset(0 0 100% 0); /* undrawn: drawn top to bottom */
+}
+
+.x .bracket {
+  border-inline: 1px solid var(--cherry);
+  background: linear-gradient(var(--cherry), var(--cherry)) center / 100% 1px no-repeat;
+  clip-path: inset(0 100% 0 0); /* undrawn: drawn left to right */
+}
+
+/* ---------- label: mono on a cream chip, so the grid never runs through the text ---------- */
+
+.label {
+  position: absolute;
+  padding: 1px var(--space-1);
+  border: 1px solid var(--layer-eng-line);
+  background: var(--cream);
+  /* reset anything inherited from a heading it sits in */
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  font-variation-settings: normal;
+  line-height: 1.3;
+  letter-spacing: var(--tracking-mono);
+  color: var(--color-label);
+  white-space: nowrap;
+  opacity: 0;
+}
+
+.token {
+  font: inherit;
+  font-weight: 600;
+}
+
+.y .right {
+  top: 50%;
+  left: calc(100% + var(--space-2));
+  translate: 0 -50%;
+}
+
+.y .left {
+  top: 50%;
+  right: calc(100% + var(--space-2));
+  translate: 0 -50%;
+}
+
+.y .above {
+  bottom: calc(100% + var(--space-1));
+  left: 0;
+}
+
+.y .below {
+  top: calc(100% + var(--space-1));
+  left: 0;
+}
+
+.x .above,
+.x .below {
+  left: 50%;
+  translate: -50% 0;
+}
+
+.x .above {
+  bottom: calc(100% + var(--space-1));
+}
+
+.x .below {
+  top: calc(100% + var(--space-1));
+}
+
+.x .right {
+  top: 50%;
+  left: calc(100% + var(--space-2));
+  translate: 0 -50%;
+}
+
+.x .left {
+  top: 50%;
+  right: calc(100% + var(--space-2));
+  translate: 0 -50%;
+}
+
+/* ---------- draw-in once the sheet has landed: bracket, then its label ---------- */
+
+:global(:root[data-layer-engineering-landed]) .bracket {
+  animation: draw var(--redline-draw) cubic-bezier(0.4, 0, 0.2, 1) both;
+  animation-delay: calc(var(--i) * var(--note-stagger));
+}
+
+:global(:root[data-layer-engineering-landed]) .label {
+  animation: label-in 0.25s ease-out both;
+  animation-delay: calc(var(--i) * var(--note-stagger) + var(--redline-draw) * 0.8);
+}
+
+@keyframes draw {
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes label-in {
+  to {
+    opacity: 1;
+  }
+}
+
+/* reduced motion: no drawing, the whole redline fades in */
+@media (prefers-reduced-motion: reduce) {
+  .y .bracket,
+  .x .bracket {
+    clip-path: none;
+    opacity: 0;
+  }
+
+  :global(:root[data-layer-engineering-landed]) .bracket {
+    animation-name: label-in;
+  }
+}

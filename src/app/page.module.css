@@ -8,8 +8,44 @@
 }
 
 .heroTitle {
+  position: relative; /* anchors its redlines */
+  width: fit-content;
   font-size: var(--text-hero);
   line-height: 0.92;
+}
+
+/* engineering redlines beside the headline. em / lh resolve against the h1, so the
+   brackets are exactly its font-size and line-height (the line box is 0.92em, so the
+   1em bracket starts 0.04em above it) */
+.heroSize {
+  top: -0.04em;
+  left: calc(100% + var(--space-5));
+  height: 1em;
+}
+
+.heroLeading {
+  top: 0;
+  left: calc(100% + var(--space-5) + var(--space-6));
+  height: 1lh;
+}
+
+/*
+ * A line of hero copy plus its margin note. Wide screens: [text][arrow][note]. Every row is
+ * the same width and the note column is fixed, so notes line up on one left edge while
+ * each arrow stretches to end just short of its own line. Narrow: the note drops below.
+ */
+.noteRow {
+  --note-col: 18rem; /* wide enough that each hero note stays on one line, so rows never grow */
+}
+
+@media (min-width: 1100px) {
+  .noteRow {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    align-items: end; /* the note sits level with the last line, clear of the headline redlines above */
+    width: min(100%, 58rem);
+  }
+
 }
 
 .dot {
@@ -31,6 +67,7 @@
 }
 
 .section {
+  position: relative; /* anchors the section-gap redline */
   padding-top: var(--space-8);
   scroll-margin-top: var(--space-5);
 }
@@ -39,6 +76,13 @@
   margin-top: var(--space-2);
   margin-bottom: var(--space-6);
   font-size: var(--text-h1);
+}
+
+/* spans the section's real padding-top; keep in step with .section */
+.sectionGap {
+  top: 0;
+  left: 0;
+  height: var(--space-8);
 }
 
 .workGrid {
@@ -104,5 +148,13 @@
 
   .about {
     grid-template-columns: 1.4fr 1fr;
+  }
+}
+
+/* the headline redlines and their labels need ~300px beside it: wide screens only */
+@media (max-width: 1199px) {
+  .heroSize,
+  .heroLeading {
+    visibility: hidden;
   }
 }

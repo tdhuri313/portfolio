@@ -1,0 +1,92 @@
+.switch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  letter-spacing: var(--tracking-mono);
+  color: var(--color-label);
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-1);
+}
+
+.option {
+  position: relative;
+  isolation: isolate; /* keeps the highlighter behind the text but inside the option */
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--tap-min);
+  padding: 0 var(--space-2);
+  border: 0;
+  background: none;
+  color: var(--black-cherry);
+  font-family: var(--font-display);
+  font-variation-settings: var(--display-variation);
+  font-size: clamp(1.15rem, 1.6vw, 1.35rem);
+  font-weight: var(--display-weight);
+}
+
+/* the dusty-rose highlighter stroke (same as the product notes); black cherry on it ≈ 6.6:1.
+   Swiped in with scaleX so the animation stays on transform. */
+.option::before {
+  content: "";
+  position: absolute;
+  inset: 22% 0 20%;
+  z-index: -1;
+  background-color: var(--dusty-rose);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--duration-base) var(--ease-paper);
+}
+
+.option[data-on="true"]::before {
+  transform: scaleX(1);
+}
+
+/* off: a dashed underline says "you can press this" without leaning on colour */
+button.option {
+  text-decoration: underline dashed var(--color-rule);
+  text-underline-offset: 5px;
+  cursor: pointer;
+}
+
+button.option:hover {
+  text-decoration-style: solid;
+  text-decoration-color: currentColor;
+}
+
+.option[data-on="true"] {
+  text-decoration: none;
+}
+
+.sep {
+  color: var(--color-label);
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+}
+
+/* the closing period tucks up against "engineering". translate, not a negative margin:
+   it moves the glyph without changing the row's measured width (which made it wrap) */
+.end {
+  translate: calc(-1 * (var(--space-2) + var(--space-1))) 0;
+  color: var(--black-cherry);
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 1.6vw, 1.35rem);
+  font-weight: var(--display-weight);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .option::before {
+    transition: none;
+  }
+}

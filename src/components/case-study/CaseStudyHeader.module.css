@@ -61,3 +61,11 @@
 .header figure {
   margin-top: var(--space-2);
 }
+
+/* product/engineering layer notes; collapses to nothing while both layers are off */
+.layerNotes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-5);
+}

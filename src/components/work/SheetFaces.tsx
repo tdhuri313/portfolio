@@ -37,8 +37,9 @@ export function EngineeringFace({ project }: { project: Project }) {
       <svg className={styles.measure} viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true">
         <path d="M8 8h284M8 4v8M292 4v8M8 52h284M8 48v8M292 48v8" vectorEffect="non-scaling-stroke" />
       </svg>
-      <span className={styles.mono}>{project.engTag}</span>
-      <span className={styles.token}>--vellum-opacity: .75</span>
+      {/* each card shows its own real stack (or [stack]), from projects.ts */}
+      <span className={styles.mono}>stack /</span>
+      <span className={styles.token}>{project.engTag}</span>
     </div>
   );
 }

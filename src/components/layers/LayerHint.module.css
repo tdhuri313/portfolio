@@ -1,0 +1,37 @@
+/* desktop only: the side tabs it points at don't exist on mobile (the JS skips mounting too) */
+.hint {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .hint {
+    position: fixed;
+    right: calc(var(--tabs-width) + var(--space-2));
+    z-index: var(--z-layer-tabs);
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-1);
+    /* `top` is the tab's middle; lift the hint so the arrow's tip (≈90% down) lands there */
+    translate: 0 -90%;
+    rotate: -2deg;
+    pointer-events: none;
+  }
+}
+
+.note {
+  padding-top: var(--space-1);
+  color: var(--black-cherry);
+  font-family: var(--font-hand);
+  font-size: var(--text-hand);
+  font-weight: 600;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.arrow {
+  flex: none;
+  width: 3.5rem;
+  height: auto;
+  margin-top: var(--space-4);
+  color: var(--cherry);
+}
