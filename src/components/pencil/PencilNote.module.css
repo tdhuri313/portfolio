@@ -1,0 +1,54 @@
+.anchor {
+  display: block;
+  position: relative;
+}
+
+/* narrow screens: no margin to write in, so the note sits in the flow under its paragraph */
+.note {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-1);
+  width: fit-content;
+  max-width: 100%;
+  margin-block: var(--space-5);
+  color: var(--black-cherry);
+  pointer-events: none;
+  transition:
+    opacity var(--duration-fast) ease-out,
+    visibility var(--duration-fast);
+}
+
+/* any layer on: step aside. visibility (not display) keeps the space, so toggling adds no jump */
+:global(:root:is([data-layer-product], [data-layer-engineering])) .note {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* MarginNote's handwriting and arrow. Its rose highlighter is left out on purpose:
+   rose means "product layer" */
+.ink {
+  composes: ink from "../layers/MarginNote.module.css";
+  --tilt: 0deg; /* Motion sets the tilt, via transform */
+}
+
+.arrow {
+  composes: arrow from "../layers/MarginNote.module.css";
+}
+
+/* from here the gap between the prose column and the layer tabs fits a few words per line */
+@media (min-width: 1440px) {
+  .note {
+    position: absolute;
+    bottom: var(--space-4); /* cancels the paragraph's bottom margin: last lines align */
+    left: calc(var(--prose-max) + var(--space-5));
+    width: 13.5rem;
+    max-width: none;
+    margin: 0;
+  }
+
+  .note .ink {
+    flex: 1;
+    min-width: 0;
+    font-size: var(--text-hand);
+  }
+}

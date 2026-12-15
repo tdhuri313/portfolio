@@ -111,6 +111,9 @@
   /* very faint paper grain: fractal noise tinted with ink at ~12% alpha */
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .102 0 0 0 0 .078 0 0 0 0 .078 0 0 0 .12 -.028'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 
+  /* pencil cursor, hotspot on its tip. Palette hexes are repeated because a data URI can't read vars */
+  --cursor-pencil: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' stroke='%236e0f1f' stroke-width='1.2' stroke-linejoin='round'%3E%3Cpath fill='%23d9c7b8' d='M5.8 17.9 17.1 6.6l4.3 4.3-11.3 11.3z'/%3E%3Cpath fill='%23dab7bf' d='M17.1 6.6 20 3.8 24.2 8l-2.8 2.9z'/%3E%3Cpath fill='%23f2ebe3' d='M5.8 17.9 3 25l7.1-2.8z'/%3E%3Cpath fill='%23c41e3a' stroke='none' d='M4.1 22.2 3 25l2.8-1.1z'/%3E%3C/svg%3E") 3 25, auto;
+
   /* motion: CSS-side durations; spring configs will live in TS with Framer Motion */
   --duration-fast: 160ms;
   --duration-base: 280ms;

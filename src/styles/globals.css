@@ -81,6 +81,14 @@ ol[role="list"] {
   color: var(--ink);
 }
 
+/* pencil cursor: mouse/trackpad only. Links and buttons keep the hand. Off after Tab (CursorMode)
+   and for high-contrast users, who may rely on their own system cursor */
+@media (hover: hover) and (pointer: fine) and (not (prefers-contrast: more)) and (not (forced-colors: active)) {
+  :root:not([data-input="keyboard"]) body {
+    cursor: var(--cursor-pencil);
+  }
+}
+
 /* shared page container */
 .container {
   width: 100%;

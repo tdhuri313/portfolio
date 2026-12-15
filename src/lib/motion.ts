@@ -24,5 +24,11 @@ export function cssSpring({ visualDuration, bounce }: { visualDuration: number; 
   return spring(visualDuration, bounce).toString();
 }
 
+/** Handwriting is a steady hand, not a spring: the words wipe in, then the arrow draws. */
+export const handwriting = {
+  write: { duration: 0.9, ease: "easeOut" },
+  draw: { duration: 0.4, ease: "easeOut", delay: 0.8 },
+} satisfies Record<string, Transition>;
+
 /** Used instead of movement when the visitor prefers reduced motion. */
 export const paperFade: Transition = { duration: 0.2, ease: "easeOut" };

@@ -5,6 +5,7 @@ import { LayerSheets } from "@/components/layers/LayerSheets";
 import { LayerTabs } from "@/components/layers/LayerTabs";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
+import { CursorMode } from "@/components/pencil/CursorMode";
 import { fontVariables } from "./fonts";
 import "@/styles/tokens.css";
 import "@/styles/globals.css";
@@ -32,6 +33,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body>
         {/* first in the body: it has to run before the wordmark paints (it only acts on "/") */}
         <IntroScript />
+        <CursorMode />
         <a href="#main" className="skip-link">
           skip to content
         </a>

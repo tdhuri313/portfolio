@@ -85,3 +85,14 @@ Decisions worth knowing, per feature. The why lives here; the how lives in the c
 - **One idea per moment.** The sheets are blank and only exist during the intro. Notes and redlines appear only when a layer is on, and the tabs are the only thing naming the layers.
 - **No backdrop blur** on these sheets: three this large would be blurred again on every frame.
 - **The pencil hint is a fallback,** since the tuck already points at the tabs. It shows 8s after the first scroll of the homepage, once per session, and never if the visitor has toggled a layer. It can land over a project card, so it has its own scrap of cream paper.
+
+## pencil guide (cursor + case-study notes)
+
+- **The pencil is a native CSS cursor,** not a div chasing the mouse: no lag, no animation loop, and it works without JS. Palette hexes are repeated in the token because a data URI can't read CSS variables. A browser that rejects SVG cursors falls back to its default.
+- **It only shows for a mouse or trackpad.** `(hover: hover) and (pointer: fine)` rules out touch; high-contrast modes keep the system cursor. `CursorMode` turns it off on Tab and back on at the next real mouse move. Links and buttons keep the hand.
+- **`<PencilNote>` hides whenever a layer is on.** Overlap with layer notes and redlines is impossible, with no shared margin system to maintain. It uses `visibility`, not `display`, so hiding it doesn't move the page.
+- **A note reached with a layer on isn't used up.** It writes itself once the layers are off and it's in view.
+- **Same handwriting as `MarginNote` (CSS Modules `composes`), without the rose marker.** Rose means "product layer".
+- **Margin placement starts at 1440px.** The prose column is ~800px wide, so below that the margin fits about one word per line; there the note sits under its paragraph.
+- **Reduced motion:** the start and end states are the same, only the transitions change (instant wipe, `paperFade` opacity), so server and client markup always match.
+- **Authoring:** place it right after a paragraph, under ~10 words, 2–3 per page.
