@@ -29,7 +29,7 @@ function EdgeTabs() {
 
   return (
     <div className={styles.edge} role="group" aria-label="page layers">
-      <span className={`${styles.tab} ${styles.design}`} data-on="true" title={HINTS.design}>
+      <span className={`${styles.tab} ${styles.design}`} data-on="true" title={HINTS.design} data-layer-tab="design">
         <LayerDot on={true} />
         {LAYER_LABELS.design}
         <span className="visually-hidden"> layer, always on</span>
@@ -42,7 +42,7 @@ function EdgeTabs() {
           data-on={layers[layer]}
           aria-pressed={layers[layer]}
           title={HINTS[layer]}
-          data-layer-tab={layer} // the pencil hint finds the tab it points at by this
+          data-layer-tab={layer} // how the pencil hint and the intro's sheets find their tab
           onClick={() => toggle(layer)}
         >
           <LayerDot on={layers[layer]} />
@@ -83,6 +83,7 @@ function MobileLayers() {
       <button
         type="button"
         className={styles.pill}
+        data-layer-pill="" // on mobile the intro's sheets tuck in here
         aria-haspopup="dialog"
         aria-expanded={open}
         onClick={() => setOpen(true)}

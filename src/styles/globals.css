@@ -138,6 +138,12 @@ ol[role="list"] {
   }
 }
 
+/* the intro's sheets slide in from past the right edge: no sideways scroll while they do.
+   On <main> because it spans the window, so sheets can still reach the tabs on wide screens */
+:root[data-intro] main {
+  overflow-x: clip;
+}
+
 /* page content stacks above the layer sheets, which slide over the paper but under the ink,
    so text keeps its contrast with any combination of layers on */
 body > :is(header, main, footer) {

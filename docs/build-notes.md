@@ -64,11 +64,11 @@ Decisions worth knowing, per feature. The why lives here; the how lives in the c
 - **Card notes sit in the flow** under the summary, right-aligned, with the arrow pointing up. No spot on a card face clears the text by 24px: beside the title is ~50px tall between the meta row and the summary, and the stage is covered by the illustration.
 - **Marker, not a box.** The highlight is an inline span with a gradient over the lower ~half of each line and `box-decoration-break: clone`. The ink block is a flex item, so it's blockified and couldn't break per line by itself. Notes are `width: max-content; max-width: 24ch`. An absolutely positioned note beside its target used to shrink to the zero space left there, which is why notes wrapped one word per line.
 - **Collision check:** the layer annotations were tested at 390, 767, 768, 1099, 1100, 1280, 1440 and 1920px with both layers on. A script measured 24px+ clearance from notes to text, buttons and redlines, that labels stay inside the viewport, and that turning the layers on doesn't shift the hero (from 1100px up; below that, notes in the flow take up space by design).
-- **Small-card padding labels hide below a 21rem card** (container query on the card); the bracket stays. Sheet corner labels and the gutter label run vertically inside the left gutter, and hide on mobile, where the gutter is 20px.
+- **Small-card padding labels hide below a 21rem card** (container query on the card); the bracket stays.
 - **Redlines measure themselves.** A bracket is sized with the same token as the layout (or `1em` / `1lh` inside the hero `h1`), then a ResizeObserver reads the rendered px. Labels show real values at any width or zoom.
 - **Brackets draw with a clip-path reveal, not dashoffset.** They stretch to layout sizes, and dash lengths go wrong on non-uniformly scaled SVG. The arrows are fixed-size, so they use `pathLength=1` + dashoffset.
 - **Hero notes drop into the flow below 1100px.** Hero redlines only show from 1200px, where there's room for their labels.
-- **Contrast model:** text is checked on a major grid line (12% + 7% cherry stacked) under both sheets. Thin cherry strokes are checked between lines, since a cherry stroke on a cherry grid line is the same hue. All pass; see `npm run check:contrast`.
+- **Contrast model:** text is checked on a major grid line (7% + 4% cherry stacked) under both sheets. Thin cherry strokes are checked between lines, since a cherry stroke on a cherry grid line is the same hue. All pass; see `npm run check:contrast`.
 - **Reduced motion:** sheets fade in place, and annotations fade without writing, drawing or travel.
 
 ## drafting intro (homepage, once per session)
@@ -78,8 +78,10 @@ Decisions worth knowing, per feature. The why lives here; the how lives in the c
 - **It doesn't play** if already seen, if storage is blocked, under reduced motion, with a URL hash, with a layer already on, or if the page took over 2.5s to arrive. A slow load counts as seen.
 - **In-app navigation:** inline scripts don't run there, so `SkipIntro` calls the same `start()` in a layout effect, before paint.
 - **One spring, two engines.** `cssSpring()` turns `paperSpring.slide` into a CSS `linear()` easing, so the sheets can move before hydration without a second copy of the curve.
-- **It ends on the last note's `animationend`**, not a timer, so it can't be cut short if the first frame is late. A 4s timer is the fallback. The animation itself runs 2750ms.
-- **Papers and prints are separate passes** in `HeroSheets`. Printed inside its own sheet, the product sheet's handwriting was washed out by the sheet above. Each print shares its paper's position and slide, so they move as one.
-- **The prints fade out when a layer is on** (from 1100px), because the margin notes and redlines use the same space.
+- **It ends on the scroll note's `animationend`**, not a timer, so it can't be cut short if the first frame is late. A 4s timer is the fallback. The animation itself runs 2950ms.
+- **The paper becomes the tab.** Once the last sheet lands, all three shrink into their layer tabs (top sheet first, 50ms apart), which shows where the layers live. `paperSpring.tuck` has no bounce, because an overshoot would shrink the paper past the tab. On mobile they go into the "layers" pill.
+- **The tuck is aimed by measuring.** Tabs size to their text, so CSS can't know where they are. The inline script writes `--tuck-to` on each sheet. It reads `offset*`, which ignores transforms, so a late measurement is still right if a sheet has already started to shrink.
+- **`overflow-x: clip` is on `<main>`,** only during the intro. Clipping at the page container would cut the sheets off before they reached the tabs on screens wider than 1450px.
+- **One idea per moment.** The sheets are blank and only exist during the intro. Notes and redlines appear only when a layer is on, and the tabs are the only thing naming the layers.
 - **No backdrop blur** on these sheets: three this large would be blurred again on every frame.
-- **The pencil hint** waits on `useIntroPlaying()`, then starts its usual 1.2s delay.
+- **The pencil hint is a fallback,** since the tuck already points at the tabs. It shows 8s after the first scroll of the homepage, once per session, and never if the visitor has toggled a layer. It can land over a project card, so it has its own scrap of cream paper.

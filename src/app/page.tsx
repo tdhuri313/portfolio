@@ -24,17 +24,12 @@ export default function HomePage() {
       <section className={styles.hero} aria-labelledby="hero-title">
         <SkipIntro />
         <HeroSheets />
-        <div className={styles.headline}>
-          <h1 id="hero-title" className={`${styles.heroTitle} ${styles.ink}`} style={inkTiming(INTRO.headline)}>
-            hi, i&rsquo;m tanvi<span className={styles.dot}>.</span>
-            {/* sized in em / lh, so they measure the headline's real font-size and line-height */}
-            <Redline property="font-size" token="--text-hero" label="above" className={styles.heroSize} />
-            <Redline property="line-height" token="0.92" label="below" i={1} className={styles.heroLeading} />
-          </h1>
-          <InkNote arrow="right" timing={INTRO.welcome} className={styles.welcome}>
-            welcome in
-          </InkNote>
-        </div>
+        <h1 id="hero-title" className={`${styles.heroTitle} ${styles.ink}`} style={inkTiming(INTRO.headline)}>
+          hi, i&rsquo;m tanvi<span className={styles.dot}>.</span>
+          {/* sized in em / lh, so they measure the headline's real font-size and line-height */}
+          <Redline property="font-size" token="--text-hero" label="above" className={styles.heroSize} />
+          <Redline property="line-height" token="0.92" label="below" i={1} className={styles.heroLeading} />
+        </h1>
         {/* an annotated line: [text][arrow][note] on wide screens, so both notes share one margin column */}
         <div className={`${styles.noteRow} ${styles.ink}`} style={inkTiming(INTRO.lead)}>
           <p className={styles.lead}>
@@ -56,7 +51,7 @@ export default function HomePage() {
         <div className={styles.ink} style={inkTiming(INTRO.details)}>
           <LayerSwitch />
         </div>
-        <InkNote arrow="down" timing={INTRO.scroll} last className={styles.scrollNote}>
+        <InkNote timing={INTRO.scroll} className={styles.scrollNote}>
           scroll to see the work
         </InkNote>
       </section>

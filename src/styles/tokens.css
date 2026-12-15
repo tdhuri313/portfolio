@@ -83,8 +83,8 @@
   --layer-product-edge: color-mix(in srgb, var(--black-cherry) 28%, var(--dusty-rose));
   --layer-eng-tint: color-mix(in srgb, var(--latte) 20%, transparent);
   --layer-eng-edge: color-mix(in srgb, var(--cherry) 70%, transparent);
-  --layer-eng-grid: color-mix(in srgb, var(--cherry) 7%, transparent);
-  --layer-eng-grid-major: color-mix(in srgb, var(--cherry) 12%, transparent);
+  --layer-eng-grid: color-mix(in srgb, var(--cherry) 4%, transparent);
+  --layer-eng-grid-major: color-mix(in srgb, var(--cherry) 7%, transparent);
   --layer-eng-line: color-mix(in srgb, var(--cherry) 55%, transparent);
   /* the leading edge: a tight contact shadow plus a wide soft one, both cast left (the sheet travels left) */
   --shadow-sheet-edge:
@@ -99,7 +99,6 @@
   /* drafting intro: the three sheets behind the hero. Low alphas, because all three stack under
      the copy; mirrored in scripts/contrast.mjs */
   --intro-sheet-width: 100%;
-  --intro-band: 20.5rem; /* narrow screens: room under the copy where the sheets show */
   --intro-design-tint: color-mix(in srgb, var(--latte) 45%, transparent);
   --intro-product-tint: color-mix(in srgb, var(--dusty-rose) 30%, transparent);
   --intro-eng-tint: color-mix(in srgb, var(--cream) 40%, transparent);

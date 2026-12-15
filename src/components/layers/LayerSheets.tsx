@@ -48,9 +48,7 @@ export function LayerSheets() {
             animate={on}
             exit={off}
             onAnimationComplete={landed("product")}
-          >
-            <span className={`${styles.label} ${styles.handLabel}`}>pm notes, in the margins</span>
-          </motion.div>
+          />
         )}
         {layers.engineering && (
           <motion.div
@@ -61,26 +59,13 @@ export function LayerSheets() {
             exit={off}
             onAnimationComplete={landed("engineering")}
           >
-            <Blueprint />
+            {/* dashed lines on the real content edges, so the drawing matches the build */}
+            <div className={styles.frame}>
+              <div className={styles.content} />
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
     </div>
-  );
-}
-
-/** Dashed lines on the real content edges, so the drawing matches the build. */
-function Blueprint() {
-  return (
-    <>
-      <div className={styles.frame}>
-        <div className={styles.content}>
-          <span className={`${styles.dimension} ${styles.gutterDim}`}>
-            <span className={styles.dimLabel}>--gutter</span>
-          </span>
-        </div>
-      </div>
-      <span className={styles.label}>03 / engineering layer · redlines</span>
-    </>
   );
 }

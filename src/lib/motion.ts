@@ -12,6 +12,8 @@ export const paperSpring = {
   settle: { type: "spring", visualDuration: 0.7, bounce: 0.28 },
   /* a full layer sheet crossing the page: heavier paper, so ~600ms and only a small overshoot */
   slide: { type: "spring", visualDuration: 0.6, bounce: 0.12 },
+  /* a sheet shrinking into its tab: no bounce, or it would overshoot and shrink past the tab */
+  tuck: { type: "spring", visualDuration: 0.3, bounce: 0 },
 } satisfies Record<string, Transition>;
 
 /**

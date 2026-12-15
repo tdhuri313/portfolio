@@ -14,9 +14,9 @@ const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p);
 // worst-case grain: page grain ~9% ink at its darkest specks, each sheet adds half that
 const GRAIN = 0.09;
 // engineering grid: text is checked ON a major line (the 120px grid lands on the 24px one, so
-// 12% + 7% cherry stack). Thin cherry strokes are checked between lines: a cherry stroke
+// 7% + 4% cherry stack). Thin cherry strokes are checked between lines: a cherry stroke
 // crossing a cherry grid line is the same hue, so there is no contrast to measure there.
-const GRID = [[P.cherry, 0.12, 0], [P.cherry, 0.07, 0]];
+const GRID = [[P.cherry, 0.07, 0], [P.cherry, 0.04, 0]];
 const PRODUCT = [P.rose, 0.28, GRAIN / 2];
 const ENG = [P.latte, 0.2, GRAIN / 2];
 const sheets = {
@@ -56,7 +56,6 @@ const fixed = [
   ["tab: black cherry on dusty rose (product on)", P.bc, P.rose],
   ["tab: black cherry on latte + cherry grid (eng on)", P.bc, over(P.latte, P.cherry, 0.22)],
   ["tab: black cherry on latte (hover)", P.bc, P.latte],
-  ["sheet label: black cherry on cream + both tints", P.bc, apply(P.cream, sheets.both[0], true)],
   // annotations sit in the page, above the sheets, on their own opaque backgrounds
   ["margin note: black cherry on the dusty-rose marker", P.bc, P.rose],
   ["redline label: black cherry on cream chip", P.bc, P.cream],
