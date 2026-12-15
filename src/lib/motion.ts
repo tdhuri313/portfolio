@@ -1,3 +1,4 @@
+import { spring } from "motion";
 import type { Transition } from "motion/react";
 
 /*
@@ -12,6 +13,14 @@ export const paperSpring = {
   /* a full layer sheet crossing the page: heavier paper, so ~600ms and only a small overshoot */
   slide: { type: "spring", visualDuration: 0.6, bounce: 0.12 },
 } satisfies Record<string, Transition>;
+
+/**
+ * A paper spring as CSS ("750ms linear(…)"), for motion that must run before React loads.
+ * Same spring as the Motion one, so there's still a single source for how paper feels.
+ */
+export function cssSpring({ visualDuration, bounce }: { visualDuration: number; bounce: number }): string {
+  return spring(visualDuration, bounce).toString();
+}
 
 /** Used instead of movement when the visitor prefers reduced motion. */
 export const paperFade: Transition = { duration: 0.2, ease: "easeOut" };

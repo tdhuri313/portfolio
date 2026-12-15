@@ -1,0 +1,208 @@
+/*
+ * Narrow screens: the sheets tuck behind the end of the copy and their prints sit in the
+ * band below it (--intro-band, reserved by the hero's padding, so nothing shifts).
+ * From 1100px: they fill the hero, with the prints in the margin the copy leaves free.
+ */
+.clip {
+  position: absolute;
+  inset-block: 0;
+  inset-inline: calc(-1 * var(--gutter)); /* out to the page edge, so sheets slide in from there */
+  z-index: 0;
+  overflow-x: clip; /* no sideways scroll while they're off the edge */
+  pointer-events: none;
+}
+
+/* back to the hero's own box, so sheet widths are a share of it */
+.stage {
+  position: absolute;
+  inset-block: 0;
+  inset-inline: var(--gutter);
+}
+
+.place {
+  position: absolute;
+  right: 0;
+  bottom: var(--space-5);
+  width: var(--intro-sheet-width);
+  height: calc(var(--intro-band) + var(--space-8));
+  transform: translate(var(--x), var(--y)) rotate(var(--tilt));
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+}
+
+/* no backdrop-filter: blurring three sheets this large every frame is too expensive */
+.paper {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--color-rule-soft);
+  border-radius: var(--radius-sheet);
+  background-color: var(--tint);
+  box-shadow: var(--shadow-sheet);
+}
+
+/* faint grain: the page's own shows through, and three full layers would muddy the copy */
+.paper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--grain);
+  opacity: 0.3;
+}
+
+.design {
+  --tint: var(--intro-design-tint);
+  --x: -1%;
+  --y: -10px;
+  --tilt: -1deg;
+}
+
+.product {
+  --tint: var(--intro-product-tint);
+  --x: 0%;
+  --y: 4px;
+  --tilt: 0.8deg;
+}
+
+.engineering {
+  --tint: var(--intro-eng-tint);
+  --x: -0.5%;
+  --y: 0px;
+  --tilt: -0.5deg;
+}
+
+/* ---------- what's printed on each sheet; each takes its own slot so all three read ---------- */
+
+.print {
+  position: absolute;
+  inset-inline: var(--space-4);
+  display: grid;
+  gap: var(--space-1);
+  justify-items: start;
+  transition: opacity var(--duration-base) ease-out;
+}
+
+.design .print {
+  bottom: 13.25rem;
+}
+
+.product .print {
+  bottom: 6.25rem;
+}
+
+.engineering .print {
+  bottom: var(--space-4);
+}
+
+.label,
+.token,
+.figure {
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  line-height: 1.5;
+  letter-spacing: var(--tracking-mono);
+  color: var(--color-label);
+}
+
+.figure {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 4.5rem;
+  border: 1px solid var(--color-rule);
+  background: color-mix(in srgb, var(--cream) 45%, transparent);
+}
+
+.hand {
+  padding: 0 0.2em;
+  background: linear-gradient(transparent 42%, var(--dusty-rose) 42%, var(--dusty-rose) 94%, transparent 94%); /* same marker stroke as the margin notes */
+  color: var(--black-cherry);
+  font-family: var(--font-hand);
+  font-size: var(--text-hand);
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.measure {
+  width: 100%;
+  height: 12px;
+  stroke: var(--cherry);
+  stroke-width: 1;
+}
+
+.token {
+  padding: 0 var(--space-1);
+  border: 1px solid var(--color-rule);
+  background: var(--cream);
+}
+
+@media (min-width: 1100px) {
+  .place {
+    top: 7%;
+    bottom: 7%;
+    height: auto;
+  }
+
+  .design {
+    --x: -2%;
+    --tilt: -2deg;
+  }
+
+  .product {
+    --y: 6px;
+    --tilt: 1.4deg;
+  }
+
+  .engineering {
+    --x: -1%;
+  }
+
+  /* the copy covers the left of the sheets; print in what's left */
+  .print {
+    left: 44%;
+    right: 5%;
+  }
+
+  .design .print {
+    top: 7%;
+    bottom: auto;
+  }
+
+  .figure {
+    height: 9rem;
+  }
+
+  .product .print {
+    top: 48%;
+    bottom: auto;
+  }
+
+  .hand {
+    font-size: var(--text-hand-note);
+  }
+
+  .engineering .print {
+    bottom: 5%;
+  }
+
+  /* the layer tabs write their own notes and redlines in this margin, so the prints make room */
+  :global(:root:is([data-layer-product], [data-layer-engineering])) .print {
+    opacity: 0;
+  }
+}
+
+/* ---------- intro ---------- */
+
+:global(:root[data-intro]) .slide {
+  animation: slide-in var(--slide) var(--delay) both;
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translate(40%, 1.5rem) rotate(5deg);
+  }
+}

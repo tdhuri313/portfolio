@@ -16,7 +16,7 @@ export const LAYER_LABELS = {
 } as const;
 
 export const LAYER_PARAM = "layers";
-const STORAGE_KEY = "tanvi:layers";
+export const LAYERS_STORAGE_KEY = "tanvi:layers";
 
 export const NO_LAYERS: LayerState = { product: false, engineering: false };
 
@@ -35,7 +35,7 @@ export function serializeLayers(state: LayerState): string {
 // Storage can throw (private mode, blocked cookies); layers are a nicety, so fail quietly.
 export function readStoredLayers(): LayerState | null {
   try {
-    return parseLayers(window.localStorage.getItem(STORAGE_KEY));
+    return parseLayers(window.localStorage.getItem(LAYERS_STORAGE_KEY));
   } catch {
     return null;
   }
@@ -43,7 +43,7 @@ export function readStoredLayers(): LayerState | null {
 
 export function storeLayers(state: LayerState) {
   try {
-    window.localStorage.setItem(STORAGE_KEY, serializeLayers(state));
+    window.localStorage.setItem(LAYERS_STORAGE_KEY, serializeLayers(state));
   } catch {
     /* not persisted; the URL param still carries it */
   }

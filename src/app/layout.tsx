@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { IntroScript } from "@/components/intro/IntroScript";
 import { LayerProvider } from "@/components/layers/LayerProvider";
 import { LayerSheets } from "@/components/layers/LayerSheets";
 import { LayerTabs } from "@/components/layers/LayerTabs";
@@ -21,8 +22,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     // data-scroll-behavior lets Next.js turn smooth scrolling off during route changes,
     // so new pages start at the top instantly instead of animating there
-    <html lang="en" className={fontVariables} data-scroll-behavior="smooth">
+    // suppressHydrationWarning: the intro script sets <html data-intro> before React loads
+    <html
+      lang="en"
+      className={fontVariables}
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
       <body>
+        {/* first in the body: it has to run before the wordmark paints (it only acts on "/") */}
+        <IntroScript />
         <a href="#main" className="skip-link">
           skip to content
         </a>

@@ -1,3 +1,6 @@
+import { HeroSheets } from "@/components/intro/HeroSheets";
+import { InkNote } from "@/components/intro/InkNote";
+import { SkipIntro } from "@/components/intro/SkipIntro";
 import { LayerHint } from "@/components/layers/LayerHint";
 import { LayerSwitch } from "@/components/layers/LayerSwitch";
 import { MarginNote } from "@/components/layers/MarginNote";
@@ -6,22 +9,34 @@ import { SectionLabel } from "@/components/ui/SectionLabel";
 import { ExplodedCard } from "@/components/work/ExplodedCard";
 import { ProjectCard } from "@/components/work/ProjectCard";
 import { getAlsoBuilt, getFeatured } from "@/data/projects";
+import { INTRO } from "@/lib/intro";
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import styles from "./page.module.css";
+
+/** Delay and length of one "ink in" step, for the .ink class. */
+const inkTiming = ({ delay, duration }: { delay: number; duration: number }) =>
+  ({ "--delay": `${delay}ms`, "--ink": `${duration}ms` }) as CSSProperties;
 
 export default function HomePage() {
   return (
     <div className="container">
-      {/* hero: the drafting intro will layer on top of this later */}
       <section className={styles.hero} aria-labelledby="hero-title">
-        <h1 id="hero-title" className={styles.heroTitle}>
-          hi, i&rsquo;m tanvi<span className={styles.dot}>.</span>
-          {/* sized in em / lh, so they measure the headline's real font-size and line-height */}
-          <Redline property="font-size" token="--text-hero" label="above" className={styles.heroSize} />
-          <Redline property="line-height" token="0.92" label="below" i={1} className={styles.heroLeading} />
-        </h1>
+        <SkipIntro />
+        <HeroSheets />
+        <div className={styles.headline}>
+          <h1 id="hero-title" className={`${styles.heroTitle} ${styles.ink}`} style={inkTiming(INTRO.headline)}>
+            hi, i&rsquo;m tanvi<span className={styles.dot}>.</span>
+            {/* sized in em / lh, so they measure the headline's real font-size and line-height */}
+            <Redline property="font-size" token="--text-hero" label="above" className={styles.heroSize} />
+            <Redline property="line-height" token="0.92" label="below" i={1} className={styles.heroLeading} />
+          </h1>
+          <InkNote arrow="right" timing={INTRO.welcome} className={styles.welcome}>
+            welcome in
+          </InkNote>
+        </div>
         {/* an annotated line: [text][arrow][note] on wide screens, so both notes share one margin column */}
-        <div className={styles.noteRow}>
+        <div className={`${styles.noteRow} ${styles.ink}`} style={inkTiming(INTRO.lead)}>
           <p className={styles.lead}>
             I design products, shape what gets built, and get into the code when it helps.
           </p>
@@ -29,7 +44,7 @@ export default function HomePage() {
             this is the pm part
           </MarginNote>
         </div>
-        <div className={styles.noteRow}>
+        <div className={`${styles.noteRow} ${styles.ink}`} style={inkTiming(INTRO.details)}>
           <p className={styles.mono}>
             product designer · pm · engineer — georgia tech &rsquo;27 — currently at bricklayer ai,
             previously visa
@@ -38,7 +53,12 @@ export default function HomePage() {
             three hats, one person
           </MarginNote>
         </div>
-        <LayerSwitch />
+        <div className={styles.ink} style={inkTiming(INTRO.details)}>
+          <LayerSwitch />
+        </div>
+        <InkNote arrow="down" timing={INTRO.scroll} last className={styles.scrollNote}>
+          scroll to see the work
+        </InkNote>
       </section>
       <LayerHint />
 

@@ -96,6 +96,14 @@
   --note-write: 600ms;
   --redline-draw: 450ms;
 
+  /* drafting intro: the three sheets behind the hero. Low alphas, because all three stack under
+     the copy; mirrored in scripts/contrast.mjs */
+  --intro-sheet-width: 100%;
+  --intro-band: 20.5rem; /* narrow screens: room under the copy where the sheets show */
+  --intro-design-tint: color-mix(in srgb, var(--latte) 45%, transparent);
+  --intro-product-tint: color-mix(in srgb, var(--dusty-rose) 30%, transparent);
+  --intro-eng-tint: color-mix(in srgb, var(--cream) 40%, transparent);
+
   /* stacking */
   --z-layer-sheet: 0; /* under the page content: sheets tint the paper, never the ink */
   --z-page: 1;
@@ -108,4 +116,10 @@
   --duration-fast: 160ms;
   --duration-base: 280ms;
   --ease-paper: cubic-bezier(0.16, 0.82, 0.28, 1.04);
+}
+
+@media (min-width: 1100px) {
+  :root {
+    --intro-sheet-width: 70%;
+  }
 }

@@ -1,0 +1,55 @@
+.note {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: max-content;
+  color: var(--black-cherry);
+  font-family: var(--font-hand);
+  font-size: var(--text-hand-note);
+  font-weight: 600;
+  line-height: 1.2;
+  pointer-events: none;
+}
+
+.arrow {
+  flex: none;
+  width: 2.1rem;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* the text takes the first 70% of the note's time, the arrow the rest */
+:global(:root[data-intro]) .text {
+  animation: write calc(var(--write) * 0.7) ease-out var(--delay) both;
+}
+
+:global(:root[data-intro]) .arrow {
+  stroke-dasharray: 1;
+  animation: draw calc(var(--write) * 0.3) ease-out calc(var(--delay) + var(--write) * 0.7) both;
+}
+
+@keyframes write {
+  from {
+    clip-path: inset(-10% 100% -10% 0);
+  }
+  to {
+    clip-path: inset(-10% 0 -10% 0);
+  }
+}
+
+/* opacity hides the dot a round line cap leaves at the start of an undrawn stroke */
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}

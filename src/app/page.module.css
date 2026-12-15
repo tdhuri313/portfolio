@@ -1,10 +1,61 @@
 .hero {
+  position: relative; /* anchors the intro sheets and the skip button */
   display: grid;
   align-content: center;
   gap: var(--space-5);
   min-height: clamp(26rem, 60vh, 34rem);
-  padding-block: var(--space-8);
+  padding-block: var(--space-8) calc(var(--space-7) + var(--intro-band));
   border-bottom: 1px solid var(--color-rule);
+}
+
+/* the copy sits on top of the vellum sheets */
+.hero > .headline,
+.hero > .ink,
+.hero > .scrollNote {
+  position: relative;
+  z-index: 1;
+}
+
+/* drafting intro: a line of copy inks in (--delay / --ink come from INTRO in src/lib/intro.ts) */
+:global(:root[data-intro]) .ink {
+  animation: ink-in var(--ink) ease-out var(--delay) both;
+}
+
+@keyframes ink-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.16em);
+  }
+}
+
+.headline {
+  width: fit-content;
+}
+
+.welcome {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + var(--space-1));
+  rotate: -4deg;
+}
+
+.scrollNote {
+  rotate: -2deg;
+}
+
+@media (min-width: 1100px) {
+  .hero {
+    padding-bottom: var(--space-8);
+  }
+
+  .welcome {
+    transition: opacity var(--duration-base) ease-out;
+  }
+
+  /* the headline redlines' labels reach up here */
+  :global(:root[data-layer-engineering]) .welcome {
+    opacity: 0;
+  }
 }
 
 .heroTitle {

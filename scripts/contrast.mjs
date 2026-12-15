@@ -30,7 +30,13 @@ const apply = (rgb, layers, isBg) =>
 
 // [name, text, background (already composited on cream), min ratio]
 const latteOn = (a) => over(P.cream, P.latte, a);
+// the three drafting-intro sheets, stacked under the hero copy
+const intro = [[P.latte, 0.45, GRAIN * 0.3], [P.rose, 0.3, GRAIN * 0.3], [P.cream, 0.4, GRAIN * 0.3]];
+const introBg = apply(over(P.cream, P.ink, GRAIN), intro, true);
 const cases = [
+  ["hero ink on the 3 intro sheets", P.ink, introBg, 4.5],
+  ["hero black cherry on the 3 intro sheets", P.bc, introBg, 4.5],
+  ["hero note arrow, black cherry (non-text, 3:1)", P.bc, introBg, 3],
   ["body ink on cream page", P.ink, over(P.cream, P.ink, GRAIN), 4.5],
   ["mono label (black cherry) on cream", P.bc, over(P.cream, P.ink, GRAIN), 4.5],
   ["link (black cherry) on cream", P.bc, over(P.cream, P.ink, GRAIN), 4.5],

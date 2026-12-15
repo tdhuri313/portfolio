@@ -1,0 +1,26 @@
+.skip {
+  display: none;
+}
+
+/* sits level with the "vol. 01" line, above the hero, so it never covers the copy */
+:global(:root[data-intro]) .skip {
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-min);
+  margin-bottom: -0.875rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-link);
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  letter-spacing: var(--tracking-mono);
+  text-decoration: underline;
+  text-decoration-color: var(--cherry);
+  text-underline-offset: 4px;
+  cursor: pointer;
+}

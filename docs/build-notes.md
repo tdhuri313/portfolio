@@ -70,3 +70,16 @@ Decisions worth knowing, per feature. The why lives here; the how lives in the c
 - **Hero notes drop into the flow below 1100px.** Hero redlines only show from 1200px, where there's room for their labels.
 - **Contrast model:** text is checked on a major grid line (12% + 7% cherry stacked) under both sheets. Thin cherry strokes are checked between lines, since a cherry stroke on a cherry grid line is the same hue. All pass; see `npm run check:contrast`.
 - **Reduced motion:** sheets fade in place, and annotations fade without writing, drawing or travel.
+
+## drafting intro (homepage, once per session)
+
+- **The server always sends the finished hero.** The intro is CSS that only applies while `<html data-intro>` is set, so crawlers, no-JS visitors and repeat visits get the content with nothing to undo.
+- **An inline script decides before first paint** (`INTRO_SCRIPT` in `src/lib/intro.ts`). It sits first in `<body>`, because it has to run before the header's wordmark paints. React would be too late: the page would flash finished, then restart. It's a string because it can't import anything.
+- **It doesn't play** if already seen, if storage is blocked, under reduced motion, with a URL hash, with a layer already on, or if the page took over 2.5s to arrive. A slow load counts as seen.
+- **In-app navigation:** inline scripts don't run there, so `SkipIntro` calls the same `start()` in a layout effect, before paint.
+- **One spring, two engines.** `cssSpring()` turns `paperSpring.slide` into a CSS `linear()` easing, so the sheets can move before hydration without a second copy of the curve.
+- **It ends on the last note's `animationend`**, not a timer, so it can't be cut short if the first frame is late. A 4s timer is the fallback. The animation itself runs 2750ms.
+- **Papers and prints are separate passes** in `HeroSheets`. Printed inside its own sheet, the product sheet's handwriting was washed out by the sheet above. Each print shares its paper's position and slide, so they move as one.
+- **The prints fade out when a layer is on** (from 1100px), because the margin notes and redlines use the same space.
+- **No backdrop blur** on these sheets: three this large would be blurred again on every frame.
+- **The pencil hint** waits on `useIntroPlaying()`, then starts its usual 1.2s delay.
