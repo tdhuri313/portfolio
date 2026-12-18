@@ -20,16 +20,6 @@
   margin-block: var(--space-6);
 }
 
-.placeholder {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 16 / 9;
-  border: 1px dashed var(--color-rule);
-  font-family: var(--font-mono);
-  font-size: var(--text-mono);
-  color: var(--color-label);
-}
-
 @media (min-width: 768px) {
   .grid {
     grid-template-columns: repeat(3, 1fr);

@@ -96,3 +96,14 @@ Decisions worth knowing, per feature. The why lives here; the how lives in the c
 - **Margin placement starts at 1440px.** The prose column is ~800px wide, so below that the margin fits about one word per line; there the note sits under its paragraph.
 - **Reduced motion:** the start and end states are the same, only the transitions change (instant wipe, `paperFade` opacity), so server and client markup always match.
 - **Authoring:** place it right after a paragraph, under ~10 words, 2–3 per page.
+
+## doodle pad (playground)
+
+- **SVG, not canvas.** Ink stays sharp at any zoom, reads `var(--cherry)`, and needs no redraw on resize. Canvas would only pay off with thousands of strokes.
+- **The live stroke skips React.** Pointer moves write straight to one `<path>`; the stroke joins state when it ends. Drawing never re-renders the strokes already there.
+- **Curves, not line segments.** `strokePath()` runs quadratic curves through the midpoints between samples, and `getCoalescedEvents()` recovers samples the browser merged.
+- **Ink never stretches.** Points are stored as if the sheet were 1000 units wide, and the SVG scales by width only. Going from the square mobile sheet to 16:9 can crop the bottom, but not warp the drawing.
+- **`touch-action: none` only in drawing mode,** so a finger can scroll past the sheet the rest of the time.
+- **Clear swaps the sheet's key,** so `AnimatePresence` fades the old ink while the new sheet is already usable. It's a plain fade, so reduced motion keeps it.
+- **Clear uses `aria-disabled`.** A truly disabled button would lose keyboard focus right after it's pressed.
+- **Not saved,** on purpose: leaving or refreshing the page gives you a blank sheet.

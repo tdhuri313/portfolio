@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DoodlePad } from "@/components/playground/DoodlePad";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { ProjectCard } from "@/components/work/ProjectCard";
 import { getAlsoBuilt } from "@/data/projects";
@@ -21,8 +22,7 @@ export default function PlaygroundPage() {
         ))}
       </ul>
 
-      {/* doodle pad goes here in a later feature */}
-      <div className={styles.placeholder}>[doodle pad]</div>
+      <DoodlePad />
     </div>
   );
 }

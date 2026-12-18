@@ -1,0 +1,100 @@
+.pad {
+  margin-top: var(--space-8);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.title {
+  margin-bottom: var(--space-2);
+  font-size: var(--text-h2);
+}
+
+/* Shift only exists for people with a keyboard, so touch gets its own hint */
+.touchHint {
+  display: none;
+}
+
+@media (hover: none) {
+  .mouseHint {
+    display: none;
+  }
+
+  .touchHint {
+    display: inline;
+  }
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.control {
+  min-height: var(--tap-min);
+  padding: 0 var(--space-4);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-chip);
+  background: var(--cream);
+  color: var(--color-label);
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  letter-spacing: var(--tracking-mono);
+  cursor: pointer;
+}
+
+.control:hover {
+  background: var(--latte);
+}
+
+.control[aria-pressed="true"] {
+  background: var(--dusty-rose);
+}
+
+.control[aria-disabled="true"] {
+  background: none;
+  border-style: dashed;
+  color: color-mix(in srgb, var(--black-cherry) 70%, transparent);
+  cursor: default;
+}
+
+/* never taller than wide: the square viewBox is cropped at the bottom, not scaled down */
+.sheet {
+  width: 100%;
+  aspect-ratio: 1;
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-sheet);
+  background-color: color-mix(in srgb, var(--dusty-rose) 24%, transparent);
+  background-image: var(--grain);
+  box-shadow: var(--shadow-sheet);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* only while drawing, so a finger can still scroll the page past the sheet */
+.sheet[data-drawing="true"] {
+  border-color: var(--black-cherry);
+  touch-action: none;
+}
+
+.ink {
+  fill: none;
+  stroke: var(--cherry);
+  stroke-width: 2.6px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke; /* the pen stays the same thickness at every sheet size */
+}
+
+@media (min-width: 768px) {
+  .sheet {
+    aspect-ratio: 16 / 9;
+  }
+}
