@@ -89,7 +89,7 @@ Decisions worth knowing, per feature. The why lives here; the how lives in the c
 ## pencil guide (cursor + case-study notes)
 
 - **The pencil is a native CSS cursor,** not a div chasing the mouse: no lag, no animation loop, and it works without JS. Palette hexes are repeated in the token because a data URI can't read CSS variables. A browser that rejects SVG cursors falls back to its default.
-- **It only shows for a mouse or trackpad.** `(hover: hover) and (pointer: fine)` rules out touch; high-contrast modes keep the system cursor. `CursorMode` turns it off on Tab and back on at the next real mouse move. Links and buttons keep the hand.
+- **It only shows for a mouse or trackpad.** `(hover: hover) and (pointer: fine)` rules out touch; high-contrast modes keep the system cursor. `CursorMode` turns it off on Tab and back on at the next real mouse move. Links and buttons keep the hand, and case-study paragraphs and lists keep the I-beam so text still looks selectable.
 - **`<PencilNote>` hides whenever a layer is on.** Overlap with layer notes and redlines is impossible, with no shared margin system to maintain. It uses `visibility`, not `display`, so hiding it doesn't move the page.
 - **A note reached with a layer on isn't used up.** It writes itself once the layers are off and it's in view.
 - **Same handwriting as `MarginNote` (CSS Modules `composes`), without the rose marker.** Rose means "product layer".

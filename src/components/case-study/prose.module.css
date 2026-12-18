@@ -47,6 +47,13 @@
   font-weight: 700;
 }
 
+/* reading text keeps the I-beam, so it still looks selectable; the pencil is everywhere else */
+.p,
+.list,
+.ol {
+  cursor: text;
+}
+
 /* ---- bullets (impact, nested decision details) ---- */
 .list {
   max-width: var(--prose-max);
