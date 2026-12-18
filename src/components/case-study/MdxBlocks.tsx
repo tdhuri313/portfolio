@@ -66,6 +66,44 @@ export function Reframe({ insteadOf, asked }: { insteadOf: string; asked: string
   );
 }
 
+type TableProps = {
+  /** names the table for screen readers */
+  label: string;
+  head: string[];
+  /** the first cell of each row is its header */
+  rows: string[][];
+};
+
+/** Small data table. A component because MDX has no pipe tables without remark-gfm. */
+export function Table({ label, head, rows }: TableProps) {
+  return (
+    // focusable so keyboard users can scroll it sideways on narrow screens
+    <div className={styles.tableWrap} role="region" aria-label={label} tabIndex={0}>
+      <table className={styles.table}>
+        <thead>
+          <tr>
+            {head.map((cell) => (
+              <th key={cell} scope="col">
+                {cell}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map(([name, ...cells]) => (
+            <tr key={name}>
+              <th scope="row">{name}</th>
+              {cells.map((cell, i) => (
+                <td key={head[i + 1]}>{cell}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 type FigureProps = {
   alt: string;
   /** image path under /public; shows a labelled placeholder sheet until real images exist */

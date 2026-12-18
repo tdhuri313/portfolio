@@ -185,6 +185,7 @@
 @media (max-width: 1199px) {
   .heroSize,
   .heroLeading {
-    visibility: hidden;
+    /* not visibility: a hidden label still widens the page. !important because the layer's display: block is more specific */
+    display: none !important;
   }
 }

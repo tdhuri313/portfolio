@@ -33,12 +33,12 @@ export const projects: Project[] = [
   {
     slug: "misread-score",
     title: "Misread Score",
-    summary: "A tool that flags misleading AI-generated charts before they're published.",
-    role: "research, design and build",
-    year: "[year]",
+    summary: "A chart linter that scores how likely a chart is to be misread, built on our 50-student study.",
+    role: "product design, engineering and user testing",
+    year: "2026",
     status: "shipped",
-    productNote: "weights from study effect sizes.",
-    engTag: "next.js · typescript · d3-scale · tailwind · vitest",
+    productNote: "weights match the study's accuracy drops: 49 / 19 / 16 / 16",
+    engTag: "next.js · typescript · d3-scale · vitest",
     links: {
       live: "https://misread-score.vercel.app/",
       repo: "https://github.com/tdhuri313/misread-score",

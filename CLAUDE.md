@@ -76,7 +76,7 @@ Cherry is used sparingly. Error states must not rely on cherry alone (add an ico
 Projects will change, so keep all project data in one typed file (`src/data/projects.ts`: slug, title, summary, role, year, status, product note, eng tag, links, order) plus one MDX file per case study in `content/work/`. Adding/removing/reordering a project should only mean editing that data file.
 
 Current lineup:
-1. **Misread Score:** "A tool that flags misleading AI-generated charts before they're published." Research, design and build. Status: shipped (used by a Georgia Tech research group). Live: https://misread-score.vercel.app/
+1. **Misread Score:** "A chart linter that scores how likely a chart is to be misread, built on our 50-student study." Product design, engineering and user testing. Status: shipped (used by a Georgia Tech research group). Live: https://misread-score.vercel.app/
 2. **Bricklayer AI:** "Redesigned onboarding for an AI security platform: 11 steps → 4." Product design. Status: prototype. Genericized/invented data only.
 3. **Visa:** "An AI-assisted workflow that turns design-system components into audited code." Design ops intern. Status: internship. No confidential data; redraw visuals.
 4. **Options For All:** "An accessible redesign for a nonprofit, tested with real users." UX design. Status: a/b tested (+35% engagement, +20% satisfaction). Did not launch; never call it "shipped."

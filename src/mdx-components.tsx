@@ -1,5 +1,5 @@
 import type { MDXComponents } from "mdx/types";
-import { Callout, Figure, Reframe, Section } from "@/components/case-study/MdxBlocks";
+import { Callout, Figure, Reframe, Section, Table } from "@/components/case-study/MdxBlocks";
 import { LayerNote } from "@/components/layers/LayerNote";
 import { PencilNote } from "@/components/pencil/PencilNote";
 import styles from "@/components/case-study/prose.module.css";
@@ -19,6 +19,7 @@ const components: MDXComponents = {
   Callout,
   Reframe,
   Figure,
+  Table,
   LayerNote,
   PencilNote,
 };
