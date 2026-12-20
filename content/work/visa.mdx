@@ -1,111 +1,172 @@
 ---
-claim: "[title written as a claim]"
-description: "[one-line seo description]"
-timeline: "[timeline]"
-team: "[team]"
-heroAlt: "hero image of the project"
+claim: "Making Visa's design system hold up when AI builds with it."
+description: "I tested whether AI-generated UI follows Visa's design system, then rebuilt the skills and review process to catch what it was missing."
+timeline: "May–August 2026"
+team: "Design Operations team, Visa"
+heroAlt: "hero image of the Visa case study (simplified)"
 # ordered section list: drives the sidebar nav and each <Section>'s "01 / name" label
 sections:
   - { id: impact, name: impact }
   - { id: overview, name: overview }
-  - { id: research, name: research }
-  - { id: decisions, name: key decisions }
-  - { id: built, name: "how it's built" }
-  - { id: results, name: results }
+  - { id: audit, name: the audit }
+  - { id: gaps, name: closing the gaps }
+  - { id: dashboard, name: the dashboard }
   - { id: reflection, name: reflection }
 ---
 
+{/* Visuals stay simplified because product details are confidential. */}
+
 <Section id="impact">
-## [impact claim heading]
+## AI followed my prompts and still broke the design system's unwritten rules.
 
-- [outcome with a number]
-- [outcome with a number]
-- [outcome with a number]
-
-<Figure alt="impact visual" />
+- Stress-tested one of the team's AI design skills with 5 prompts across React, Angular and HTML (15 outputs), scoring each against 8 design-system rules the prompts never mentioned.
+- Rebuilt the stepper skill with reference patterns. On re-runs, AI split the wizard into a proper stepper, kept step states consistent, and moved focus where the design intended. Implicit-rule scores went up in all 3 frameworks.
+- Rebuilt the team's AI design-review skill so it works on code as well as Figma, labels every claim by how sure it is, and links each issue to the design system. Engineers could finally use its output in handoffs.
+- Documented the gaps as 3 tickets and submitted every skill edit to the team's design skills review.
+- Mapped the team's work across Jira, FigJam and Confluence and found that about 30% of it was orphaned or duplicated.
 </Section>
 
 <Section id="overview">
-## [overview claim heading]
+## Teams were building UI with AI, and nobody had checked whether it followed the design system.
 
-[paragraph one]
+Teams across Visa had started generating UI code with AI, using the design system as the source of truth. The team used AI design skills: reusable instructions that tell an AI coding agent how to build with the system. If the code drifted from the system, the drift would ship, often in places a quick review wouldn't catch.
 
-<PencilNote>[pencil note: a short aside, under 10 words]</PencilNote>
+Nobody had tested this systematically. I spent the summer doing that, and fixing what I found, for the design operations team that maintains the system and the skills built on it. To make the skills work from the real source, I connected the AI agent to Figma through MCP, so it could read the design system's components directly.
 
-[paragraph two]
+<LayerNote layer="engineering" token="figma mcp">figma → ai agent through mcp, so it reads the real components</LayerNote>
+
+Before changing anything, I talked to design engineers and the design ops team about how work gets handed off and what they wished was easier. Four things kept coming up:
+
+- They didn't know whether they could trust AI reviews, or how to tell a real issue from a guess.
+- Every issue looked equally urgent, so it wasn't clear what to fix first.
+- Specs and tickets lived in different places, so people wasted time hunting for the latest version.
+- Handoffs missed states like errors, empty screens and loading, so work got redone.
+
+I used those four problems to decide what to fix.
+
+<PencilNote>it looked finished. it wasn't.</PencilNote>
 </Section>
 
-<Section id="research">
-## [research claim heading]
+<Section id="audit">
+## AI handled the visuals well and missed what the prompt didn't mention.
 
 ### My hypothesis going in
 
-[hypothesis]
+I expected AI to slip on visual details like tokens, spacing and color, and to leave obvious gaps when the design system didn't cover something.
 
-<PencilNote tilt={2}>[pencil note: a short aside, under 10 words]</PencilNote>
+### How I tested it
 
-### Method
+I picked the stepper, a multi-step form, because it's one of the most complex patterns in the system. It has navigation, validation, saved progress and accessibility rules, so it had the most for AI to miss.
 
-[method]
+<LayerNote layer="product">picked the stepper because it has the most rules to miss</LayerNote>
 
-<Callout value="[metric]" note="[product note: why this number mattered]">[what the metric means]</Callout>
+I ran the same skill with 5 prompts, each asking for a multi-step form in React, Angular and HTML, for 15 outputs. I scored each one twice:
 
-<Figure alt="research visual" />
+- **Explicit:** did it do what the prompt asked?
+- **Implicit:** did it follow these 8 design-system rules, which no prompt mentioned?
+  1. Uses the system's real components instead of custom ones
+  2. Uses design tokens for color, spacing and type
+  3. Shows step states correctly (completed, current, upcoming)
+  4. Shows validation errors in the system's style and placement
+  5. Tells people their progress was saved
+  6. Moves focus to the new step
+  7. Uses proper headings and form labels
+  8. Works on mobile
+
+<LayerNote layer="engineering" token="8 rules × 15 outputs">every output scored against all 8 implicit rules</LayerNote>
+
+### What I found
+
+My hypothesis was wrong on both counts. The visual details mostly held up, and the gaps were hard to spot.
+
+AI almost always did what the prompt said, like building 4 steps or adding validation. Everything the prompt didn't mention, AI decided on its own, often in ways that broke the system. On the complex prompts in React and Angular, it crammed the flow into a single wizard screen, skipped the save-state messaging and left focus wherever it happened to land. The output still looked complete at a glance.
+
+<Callout value="15">outputs across 3 frameworks. The first rules AI dropped were the ones keyboard and screen-reader users rely on.</Callout>
+
+<Reframe
+  insteadOf="“Is AI bad at following design systems?”"
+  asked="“How might we make a design system's unwritten rules visible to AI?”"
+/>
+
+<Figure alt="explicit vs. implicit results by framework (simplified)" />
 </Section>
 
-<Section id="decisions">
-## [key decisions claim heading]
+<Section id="gaps">
+## I fixed the generator, the reviewer and the handoff.
 
-<Reframe insteadOf="[the obvious question]" asked="[the better question]" />
+1. **Give AI reference patterns to copy.** The stepper skill described the component but never showed it, so AI guessed. I added:
+   - code examples in React, Angular and HTML
+   - an anatomy breakdown of the stepper's parts
+   - a state table (completed, current, upcoming, error, disabled)
+   - do and don't examples
+   - an accessibility checklist for the pattern
 
-1. **[decision one lead-in].** [prose]
-   - [detail]
+   When I re-ran the same 5 prompts, AI split the wizard into a real stepper, kept step states consistent across frameworks, and handled accessibility the way the system intends:
+   - focus moved to the new step's heading on Next and Back
+   - the active step was marked for screen readers (`aria-current`)
+   - error messages were connected to their fields, so screen readers read them with the input
 
-   <LayerNote layer="product">[product note: the tradeoff behind this call]</LayerNote>
-2. **[decision two lead-in].** [prose]
-   - [detail]
+   Implicit-rule scores went up in all 3 frameworks.
 
-   <LayerNote layer="product">[product note: the tradeoff behind this call]</LayerNote>
-3. **[decision three lead-in].** [prose]
-   - [detail]
+2. **Make the reviewer honest.** The team used an AI design-review skill to check work before handoff. I compared its reviews with manual reviews from design engineering. It had four problems:
+   - It assumed Figma files and layer names existed, so it broke on coded work.
+   - It sometimes made up specific details about the design.
+   - It skipped parts of the accessibility check but reported the work as compliant.
+   - Its findings had no severity and no links to the design system, so engineers couldn't act on them in handoffs.
 
-   <LayerNote layer="product">[product note: the tradeoff behind this call]</LayerNote>
+   I rebuilt it so that it:
+   - labels every finding as observed, assumed, or needing a human to confirm
+   - groups checks by visual, behavior, accessibility and content
+   - gives each issue a severity
+   - links each issue to the design-system guidance it breaks
 
-<Figure alt="key decisions visual" />
+   <LayerNote layer="engineering" token="review skill">a severity and a design-system link on every finding</LayerNote>
+
+   If a reviewer sounds certain when it isn't, people stop double-checking its work. The labels showed engineers what had actually been checked and what still needed a person, which answered their question about whether they could trust an AI review. Severity told them what to fix first.
+
+   <LayerNote layer="product">trust over certainty: the labels tell engineers what to double-check</LayerNote>
+
+3. **Hand it off so it lasts.** I documented the gaps as 3 tickets and submitted every skill edit to the team's design skills review, so nothing went out before the team had vetted it.
+
+### What I recommended next
+
+- Re-run this audit whenever a skill changes, the way code gets regression tests.
+- Add reference patterns to every component skill, starting with the most complex ones like forms, tables and modals.
+- Build the 8 implicit rules into the review skill, so it checks for exactly what AI tends to skip.
+
+<Figure alt="the review skill's output, before and after (simplified)" />
 </Section>
 
-<Section id="built">
-## [how it's built claim heading]
+<Section id="dashboard">
+## The team needed one place for its work, so a new dashboard didn't help.
 
-[architecture overview]
+To understand how the team's work actually moved, I pulled Jira, the FigJam kanban board and Confluence into one dashboard with two-way sync.
 
-<LayerNote layer="engineering" token="[token or file]">[eng note: stack / pattern]</LayerNote>
+With everything in one view, I could count the problem.
 
-```ts
-// [small code snippet]
-```
+<Callout value="~30%">of tracked work was orphaned or duplicated.</Callout>
 
-<Figure alt="architecture diagram" />
-</Section>
+Orphaned work lived in one tool with no link to the others: cards on the FigJam board that never became Jira tickets, tickets with no link to their spec, and Confluence specs with no ticket, so engineering never saw them. Duplicated work showed up as the same task on the board and in Jira with different statuses, two tickets for the same request filed by different people, and the same spec in more than one Confluence page with different versions. This was the "where's the latest version?" problem engineers had described, now with a number on it.
 
-<Section id="results">
-## [results claim heading]
+Nobody used the dashboard except me. Two-way sync didn't change anyone's habits, and I had given the team a fourth place to check. What would actually help was agreeing on one place where work lives, so I recommended making Jira the source of truth, with FigJam and Confluence linking back to tickets instead of tracking status separately.
 
-<Callout value="[metric]" note="[product note: what this changed for users]">[what changed]</Callout>
+<LayerNote layer="product">recommended jira as the single source of truth</LayerNote>
 
-[before / after comparison]
+### Brand refresh
 
-<Figure alt="before and after comparison" />
+I also worked on Visa's brand refresh, building on the direction the team had already started: lighter, more minimal, with less blue. I added more whitespace and a consistent spacing scale, checked every accent color for contrast in both light and dark mode, and made icons and illustrations consistent in style. Other teams copy these examples directly, so every choice had to be accessible in both themes and safe to reuse.
+
+<Figure alt="brand refresh examples (simplified)" />
 </Section>
 
 <Section id="reflection">
-## [reflection claim heading]
+## A design system can look consistent and still fail without anyone noticing.
 
-[paragraph one]
+Each part of my summer ended up being about the difference between what a system does and what people assume it does. The AI skipped rules that were never written down, the review skill claimed checks it hadn't done, and about 30% of the team's work was falling between tools that looked organized.
 
-[paragraph two]
+I started the internship thinking design systems were mostly about consistency. I now think trust is the harder problem, and that a system can look consistent and still fail if its working knowledge never gets written down.
 
-<PencilNote>[pencil note: a short aside, under 10 words]</PencilNote>
+<PencilNote>the rules nobody wrote down broke first.</PencilNote>
 
-*[closing question]*
+*What does your system assume that it never actually says?*
 </Section>

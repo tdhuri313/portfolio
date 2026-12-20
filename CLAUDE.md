@@ -78,7 +78,7 @@ Projects will change, so keep all project data in one typed file (`src/data/proj
 Current lineup:
 1. **Misread Score:** "A chart linter that scores how likely a chart is to be misread, built on our 50-student study." Product design, engineering and user testing. Status: shipped (used by a Georgia Tech research group). Live: https://misread-score.vercel.app/
 2. **Bricklayer AI:** "Redesigned onboarding for an AI security platform: 11 steps → 4." Product design. Status: prototype. Genericized/invented data only.
-3. **Visa:** "An AI-assisted workflow that turns design-system components into audited code." Design ops intern. Status: internship. No confidential data; redraw visuals.
+3. **Visa:** "I tested whether AI-generated UI follows Visa's design system, then rebuilt the skills and review process to catch what it was missing." Design operations intern, Design Operations team, May–August 2026. Status: internship. No confidential data; keep visuals simplified/redrawn.
 4. **Options For All:** "An accessible redesign for a nonprofit, tested with real users." UX design. Status: a/b tested (+35% engagement, +20% satisfaction). Did not launch; never call it "shipped."
 Also built (small cards): Tab (Stripe invoicing tool, live: https://tab-ejp7.vercel.app), Tidy Tokens (Figma plugin), Light Up the City (Game Boy Advance game).
 

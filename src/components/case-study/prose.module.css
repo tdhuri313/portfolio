@@ -115,8 +115,38 @@
   margin-bottom: 0;
 }
 
+/* a list mid-decision (followed by more prose) needs room before the next paragraph */
+.ol .list:not(:last-child) {
+  margin-bottom: var(--space-4);
+}
+
 .ol .list li + li {
   margin-top: var(--space-1);
+}
+
+/* ---- numbered list nested in a bullet (e.g. a rule checklist): plain and compact, not decision tabs ---- */
+.list .ol {
+  margin-block: var(--space-2) 0;
+  padding-left: 2.25em;
+  list-style: decimal-leading-zero;
+}
+
+.list .ol > li {
+  padding-left: var(--space-1);
+}
+
+.list .ol > li + li {
+  margin-top: var(--space-1);
+}
+
+.list .ol > li::before {
+  content: none;
+}
+
+.list .ol > li::marker {
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  color: var(--color-label);
 }
 
 .quote {

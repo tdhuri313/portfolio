@@ -64,12 +64,13 @@ export const projects: Project[] = [
   {
     slug: "visa",
     title: "Visa",
-    summary: "An AI-assisted workflow that turns design-system components into audited code.",
-    role: "design ops intern",
+    summary:
+      "I tested whether AI-generated UI follows Visa's design system, then rebuilt the skills and review process to catch what it was missing.",
+    role: "design operations intern",
     year: "2026",
     status: "internship",
-    productNote: "documented everything in 1.5 weeks.",
-    engTag: "figma · mcp · multi-agent",
+    productNote: "AI followed the prompt and broke the rules nobody wrote down",
+    engTag: "figma · mcp · ai design skills · jira · confluence",
     links: {},
     order: 3,
     tier: "featured",

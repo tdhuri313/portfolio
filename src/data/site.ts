@@ -7,7 +7,7 @@ export const navItems = [
 ] as const;
 
 export const contactLinks = {
-  email: "mailto:[email]",
+  email: "mailto:tanvidhuri5@gmail.com",
   linkedin: "[linkedin url]",
   github: "[github url]",
   resume: "/[resume].pdf",
